@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://5kx47my37pos"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8slm"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84lyy"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.40784314, 0.43529412, 0.18431373, 1)
+
+[sub_resource type="Environment" id="Environment_oaxxg"]
+background_mode = 1
+background_color = Color(0.25240445, 0.723809, 0.99467856, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v2rca"]
+size = Vector3(8, 0.05, 35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elucb"]
+albedo_color = Color(0.5173563, 0.27680832, 0.067199446, 1)
+
+[node name="ForestLevel" type="Node3D" unique_id=1869329758]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=200297893]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=662702653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_d8slm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1832423584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_84lyy")
+surface_material_override/0 = SubResource("StandardMaterial3D_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1126491397]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=738592419]
+environment = SubResource("Environment_oaxxg")
+
+[node name="MainPath" type="MeshInstance3D" parent="." unique_id=1582897374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -5)
+mesh = SubResource("BoxMesh_v2rca")
+surface_material_override/0 = SubResource("StandardMaterial3D_elucb")

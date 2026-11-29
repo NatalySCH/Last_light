@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b1iss7tqdv6jl"]
+
+[ext_resource type="PackedScene" uid="uid://bf6doajn2yde8" path="res://scenes/player/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://5kx47my37pos" path="res://scenes/levels/forest_level.tscn" id="2_0wfyh"]
+
+[node name="Main" type="Node3D" unique_id=292346383]
+
+[node name="Player" parent="." unique_id=7369541 instance=ExtResource("1_o5qli")]
+
+[node name="ForestLevel" parent="." unique_id=1869329758 instance=ExtResource("2_0wfyh")]

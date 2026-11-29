@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c6nf2umfd2tw1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2rca"]
+size = Vector3(8, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v2rca"]
+size = Vector3(8, 3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elucb"]
+albedo_color = Color(0.9098039, 0.67058825, 0.29411766, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_elucb"]
+size = Vector3(0.3, 3, 5.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_elucb"]
+size = Vector3(0.3, 3, 5.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keddm"]
+albedo_color = Color(0.9098039, 0.67058825, 0.29411766, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_keddm"]
+size = Vector3(0.3, 3, 5.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_keddm"]
+size = Vector3(0.3, 3, 5.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sxs3h"]
+albedo_color = Color(0.9098039, 0.67058825, 0.29411766, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxs3h"]
+size = Vector3(3.4, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxs3h"]
+size = Vector3(3.4, 3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4s21"]
+albedo_color = Color(0.9098039, 0.67058825, 0.29411766, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c4s21"]
+size = Vector3(8, 0.8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4s21"]
+size = Vector3(8, 0.8, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3rfsf"]
+albedo_color = Color(0.9098039, 0.67058825, 0.29411766, 1)
+
+[node name="Cabin" type="Node3D" unique_id=328559208]
+
+[node name="BackWall" type="StaticBody3D" parent="." unique_id=765866687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall" unique_id=1157956231]
+shape = SubResource("BoxShape3D_v2rca")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackWall" unique_id=786924664]
+mesh = SubResource("BoxMesh_v2rca")
+surface_material_override/0 = SubResource("StandardMaterial3D_elucb")
+
+[node name="LeftWall" type="StaticBody3D" parent="." unique_id=863038821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall" unique_id=724944806]
+shape = SubResource("BoxShape3D_elucb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall" unique_id=1541255686]
+mesh = SubResource("BoxMesh_elucb")
+surface_material_override/0 = SubResource("StandardMaterial3D_keddm")
+
+[node name="RightWall" type="StaticBody3D" parent="." unique_id=505474190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall" unique_id=1525874553]
+shape = SubResource("BoxShape3D_keddm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall" unique_id=245809140]
+mesh = SubResource("BoxMesh_keddm")
+surface_material_override/0 = SubResource("StandardMaterial3D_sxs3h")
+
+[node name="FrontLeft" type="StaticBody3D" parent="." unique_id=1474192559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.5, 2.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontLeft" unique_id=1143440869]
+shape = SubResource("BoxShape3D_sxs3h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontLeft" unique_id=557142085]
+mesh = SubResource("BoxMesh_sxs3h")
+surface_material_override/0 = SubResource("StandardMaterial3D_c4s21")
+
+[node name="FrontRight" type="StaticBody3D" parent="." unique_id=2072827687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.5, 2.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontRight" unique_id=940805016]
+shape = SubResource("BoxShape3D_sxs3h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontRight" unique_id=295675579]
+mesh = SubResource("BoxMesh_sxs3h")
+surface_material_override/0 = SubResource("StandardMaterial3D_c4s21")
+
+[node name="FrontHeader" type="StaticBody3D" parent="." unique_id=929958302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 2.85)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontHeader" unique_id=1818610032]
+shape = SubResource("BoxShape3D_c4s21")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontHeader" unique_id=2042799354]
+mesh = SubResource("BoxMesh_c4s21")
+surface_material_override/0 = SubResource("StandardMaterial3D_3rfsf")

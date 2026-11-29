@@ -1,0 +1,78 @@
+extends CharacterBody3D
+
+# Velocidad del jugador
+const WALK_SPEED = 4.0
+const SPRINT_SPEED = 7.0
+const JUMP_VELOCITY = 4.5
+
+# Sensibilidad del mouse
+const MOUSE_SENSITIVITY = 0.002
+
+# Referencia a la cabeza del jugador
+@onready var head = $Head
+
+# Gravedad del juego
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+
+func _ready():
+    # Capturar el mouse al iniciar el juego
+    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event):
+    # Detectar el movimiento del mouse
+    if event is InputEventMouseMotion:
+        head.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
+        $Head/Camera3D.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+
+        # Evitar que la cámara gire demasiado hacia arriba o abajo
+        $Head/Camera3D.rotation.x = clamp(
+            $Head/Camera3D.rotation.x,
+            deg_to_rad(-80),
+            deg_to_rad(80)
+        )
+
+    # Liberar el mouse al presionar Escape
+    if event.is_action_pressed("ui_cancel"):
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _physics_process(delta):
+    # Aplicar gravedad cuando el jugador está en el aire
+    if not is_on_floor():
+        velocity.y -= gravity * delta
+
+    # Saltar
+    if Input.is_action_just_pressed("jump") and is_on_floor():
+        velocity.y = JUMP_VELOCITY
+
+    # Determinar si el jugador está corriendo
+    var speed = WALK_SPEED
+
+    if Input.is_action_pressed("sprint"):
+        speed = SPRINT_SPEED
+
+    # Obtener la dirección del movimiento
+    var input_direction = Input.get_vector(
+        "move_left",
+        "move_right",
+        "move_forward",
+        "move_backward"
+    )
+
+    # Convertir la dirección según la orientación del jugador
+    var direction = (head.global_transform.basis * Vector3(
+        input_direction.x, 0, input_direction.y
+    )).normalized()
+
+    # Mover al jugador
+    if direction:
+        velocity.x = direction.x * speed
+        velocity.z = direction.z * speed
+    else:
+        velocity.x = move_toward(velocity.x, 0, speed)
+        velocity.z = move_toward(velocity.z, 0, speed)
+
+    # Ejecutar el movimiento y las colisiones
+    move_and_slide()
