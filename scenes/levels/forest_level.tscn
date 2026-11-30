@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://5kx47my37pos"]
 
+[ext_resource type="PackedScene" uid="uid://c6nf2umfd2tw1" path="res://scenes/objects/cabin.tscn" id="1_84lyy"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_d8slm"]
 size = Vector3(50, 1, 50)
 
@@ -42,3 +44,6 @@ environment = SubResource("Environment_oaxxg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -5)
 mesh = SubResource("BoxMesh_v2rca")
 surface_material_override/0 = SubResource("StandardMaterial3D_elucb")
+
+[node name="Cabin" parent="." unique_id=328559208 instance=ExtResource("1_84lyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -10)
