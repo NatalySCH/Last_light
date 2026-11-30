@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://bf6doajn2yde8"]
 
 [ext_resource type="Script" uid="uid://dg3qi03m0xoax" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://cjuydk6ldxi8" path="res://scripts/player/weapon.gd" id="2_dovo2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2rca"]
 radius = 0.35
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" unique_id=7369541]
+[sub_resource type="BoxMesh" id="BoxMesh_v2rca"]
+size = Vector3(0.15, 0.15, 0.5)
+
+[node name="Player" type="CharacterBody3D" unique_id=7369541 groups=["player"]]
 script = ExtResource("1_8afob")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=950394075]
@@ -18,3 +22,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=487278732]
 current = true
+
+[node name="Weapon" type="Node3D" parent="Head/Camera3D" unique_id=6280104 groups=["player", "weapon"]]
+script = ExtResource("2_dovo2")
+
+[node name="ShootRay" type="RayCast3D" parent="Head/Camera3D/Weapon" unique_id=244819116]
+target_position = Vector3(0, 0, -100)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/Weapon" unique_id=576363041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.5)
+mesh = SubResource("BoxMesh_v2rca")

@@ -2,9 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bf6doajn2yde8" path="res://scenes/player/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://5kx47my37pos" path="res://scenes/levels/forest_level.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c2l0mnm3gi18o" path="res://scenes/ui/hud.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node3D" unique_id=292346383]
 
 [node name="Player" parent="." unique_id=7369541 instance=ExtResource("1_o5qli")]
 
 [node name="ForestLevel" parent="." unique_id=1869329758 instance=ExtResource("2_0wfyh")]
+
+[node name="HUD" parent="." unique_id=68067428 instance=ExtResource("3_sugp2")]

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c2l0mnm3gi18o"]
+
+[ext_resource type="Script" uid="uid://bek18oy0isiv3" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
+
+[node name="HUD" type="CanvasLayer" unique_id=68067428]
+script = ExtResource("1_0mwgc")
+
+[node name="Interface" type="Control" parent="." unique_id=747579462]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Interface" unique_id=1867157971]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 280.0
+offset_bottom = 57.0
+step = 1.0
+value = 100.0
+
+[node name="HealthText" type="Label" parent="Interface" unique_id=326413036]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 55.0
+offset_right = 280.0
+offset_bottom = 85.0
+text = "VIDA: 100/100"
+
+[node name="AmmoText" type="Label" parent="Interface" unique_id=473048801]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -65.0
+offset_right = -20.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+text = "MUNICIÓN: 12/12"
+
+[node name="Crosshair" type="Label" parent="Interface" unique_id=199714550]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -11.5
+offset_right = 5.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "+"

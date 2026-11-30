@@ -4,6 +4,10 @@ extends CharacterBody3D
 const WALK_SPEED = 4.0
 const SPRINT_SPEED = 7.0
 const JUMP_VELOCITY = 4.5
+const MAX_HEALTH = 100
+
+var health = MAX_HEALTH
+var is_dead = false
 
 # Sensibilidad del mouse
 const MOUSE_SENSITIVITY = 0.002
@@ -74,5 +78,33 @@ func _physics_process(delta):
         velocity.x = move_toward(velocity.x, 0, speed)
         velocity.z = move_toward(velocity.z, 0, speed)
 
+
     # Ejecutar el movimiento y las colisiones
     move_and_slide()
+func take_damage(damage: int):
+        if is_dead:
+            return
+
+        health -= damage
+
+        print("El jugador recibio ", damage, " de dano.")
+        print("Vida del jugador: ", health, "/", MAX_HEALTH)
+
+        if health <= 0:
+            die()
+
+
+func die():
+    is_dead = true
+
+    print("¡HAS MUERTO! GAME OVER")
+
+    set_physics_process(false)
+    set_process_input(false)
+    set_process_unhandled_input(false)
+
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+    await get_tree().create_timer(2.0).timeout
+
+    get_tree().reload_current_scene()
