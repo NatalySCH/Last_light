@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://5kx47my37pos"]
 
+[ext_resource type="Script" uid="uid://cmwn6heq12chw" path="res://scripts/systems/day_night.gd" id="1_0ekyl"]
 [ext_resource type="PackedScene" uid="uid://c6nf2umfd2tw1" path="res://scenes/objects/cabin.tscn" id="1_84lyy"]
 [ext_resource type="PackedScene" uid="uid://buhvysibahbg0" path="res://scenes/enemies/zombie.tscn" id="2_oaxxg"]
 
@@ -35,8 +36,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_84lyy")
 surface_material_override/0 = SubResource("StandardMaterial3D_0wfyh")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1126491397]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1126491397 node_paths=PackedStringArray("world_environment")]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+script = ExtResource("1_0ekyl")
+world_environment = NodePath("../WorldEnvironment")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=738592419]
 environment = SubResource("Environment_oaxxg")
