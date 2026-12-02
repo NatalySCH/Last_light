@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dg3qi03m0xoax" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="Script" uid="uid://cjuydk6ldxi8" path="res://scripts/player/weapon.gd" id="2_dovo2"]
+[ext_resource type="PackedScene" uid="uid://1r17bbgb01h6" path="res://assets/blasters/GLB format/blaster-m.glb" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://yvhouv1m4emf" path="res://assets/survivors_zombies/Model/characterMedium.fbx" id="4_p47bc"]
+[ext_resource type="Texture2D" uid="uid://cesk3f32pyh4d" path="res://assets/survivors_zombies/Skins/survivorMaleB.png" id="5_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2rca"]
 radius = 0.35
@@ -9,6 +12,9 @@ height = 1.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_v2rca"]
 size = Vector3(0.15, 0.15, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0owmy"]
+albedo_texture = ExtResource("5_75vfm")
 
 [node name="Player" type="CharacterBody3D" unique_id=7369541 groups=["player"]]
 script = ExtResource("1_8afob")
@@ -21,6 +27,7 @@ shape = SubResource("CapsuleShape3D_v2rca")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=487278732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14697051, 0)
 current = true
 
 [node name="Weapon" type="Node3D" parent="Head/Camera3D" unique_id=6280104 groups=["player", "weapon"]]
@@ -31,4 +38,17 @@ target_position = Vector3(0, 0, -100)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/Weapon" unique_id=576363041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.5)
+visible = false
 mesh = SubResource("BoxMesh_v2rca")
+
+[node name="blaster-m2" parent="Head/Camera3D/Weapon" unique_id=374728239 instance=ExtResource("3_gmlin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.20000005, -0.5)
+
+[node name="characterMedium" parent="." unique_id=1980081858 instance=ExtResource("4_p47bc")]
+transform = Transform3D(0.56084216, 0, 0, 0, 0.46173376, 0, 0, 0, 0.5194593, 0, 0, 0)
+
+[node name="characterMedium" parent="characterMedium/Root/Skeleton3D" parent_id_path=PackedInt32Array(1980081858, 258134769) index="0" unique_id=2040034300]
+transform = Transform3D(-0.99837047, 0.057066597, 6.802868e-09, -0.057066597, -0.9983704, -2.3822429e-07, -6.8028685e-09, -2.3822432e-07, 0.9999999, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_0owmy")
+
+[editable path="characterMedium"]
