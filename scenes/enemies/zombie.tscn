@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://ch7f6hmo81ya3" path="res://assets/survivors_zombies/Skins/zombieA.png" id="3_a0lpg"]
 [ext_resource type="Animation" uid="uid://dvu855a6335tu" path="res://assets/survivors_zombies/Animations/Root_Run.res" id="4_a0lpg"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/zombie_near.wav" id="Growl"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie_attack.wav" id="Attack"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2rca"]
 radius = 0.4
 height = 1.8
@@ -90,5 +93,18 @@ surface_material_override/0 = SubResource("StandardMaterial3D_svm3a")
 root_node = NodePath("../..")
 libraries/ZombieAnimation = SubResource("AnimationLibrary_bgxja")
 autoplay = &"ZombieAnimation/Root_Run"
+
+[node name="Growl" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.35, 0)
+stream = ExtResource("Growl")
+unit_size = 5.0
+max_distance = 21.0
+volume_db = -2.0
+
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.35, 0)
+stream = ExtResource("Attack")
+unit_size = 4.0
+max_distance = 15.0
 
 [editable path="characterMedium"]

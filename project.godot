@@ -76,6 +76,16 @@ interact={
 ]
 }
 
+switch_weapon={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":81)]
+}
+
+grenade_mode={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":71)]
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

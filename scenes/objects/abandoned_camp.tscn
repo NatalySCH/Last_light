@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tent_detailedOpen.glb" id="tent_detailedOpen"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tent_smallClosed.glb" id="tent_smallClosed"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/campfire_stones.glb" id="campfire_stones"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/log.glb" id="log"]
+[ext_resource type="PackedScene" path="res://assets/blasters/GLB format/crate-medium.glb" id="cratemedium"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/lampSquareFloor.glb" id="lampSquareFloor"]
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.21, 0.37, 0.255, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Bush"]
+albedo_color = Color(0.32, 0.43, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.4, 0.44, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasRed"]
+albedo_color = Color(0.53, 0.23, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGold"]
+albedo_color = Color(0.53, 0.44, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.33, 0.25, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Sawed"]
+albedo_color = Color(0.58, 0.43, 0.26, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.42, 0.43, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Earth"]
+albedo_color = Color(0.36, 0.3, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Box_290_1440_3050"]
+size = Vector3(0.29, 1.44, 3.05)
+
+[sub_resource type="BoxShape3D" id="Box_2350_1280_2700"]
+size = Vector3(2.35, 1.28, 2.7)
+
+[sub_resource type="BoxShape3D" id="Box_1120_190_1100"]
+size = Vector3(1.12, 0.19, 1.1)
+
+[sub_resource type="BoxShape3D" id="Box_580_440_1750"]
+size = Vector3(0.58, 0.44, 1.75)
+
+[sub_resource type="BoxShape3D" id="Box_920_620_1700"]
+size = Vector3(0.92, 0.62, 1.7)
+
+[sub_resource type="BoxShape3D" id="TentBackShape"]
+size = Vector3(2.19, 1.65, 0.18)
+
+[node name="AbandonedCamp" type="Node3D"]
+
+[node name="CampName" type="Label3D" parent="."]
+position = Vector3(0, 2.8, 2.3)
+text = "Campamento abandonado"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="OpenTent" type="StaticBody3D" parent="."]
+position = Vector3(-0.4, 0, -2.75)
+rotation = Vector3(0, 3.02159, 0)
+
+[node name="Canvas" parent="OpenTent" instance=ExtResource("tent_detailedOpen")]
+position = Vector3(0, 0.36, 0)
+scale = Vector3(4.8, 7.2, 4.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_detailedOpen" parent="OpenTent/Canvas" index="0"]
+surface_material_override/0 = SubResource("CanvasRed")
+surface_material_override/1 = SubResource("Sawed")
+
+[node name="WestCanvas" type="CollisionShape3D" parent="OpenTent"]
+position = Vector3(-1.1, 0.72, 0)
+shape = SubResource("Box_290_1440_3050")
+
+[node name="EastCanvas" type="CollisionShape3D" parent="OpenTent"]
+position = Vector3(1.1, 0.72, 0)
+shape = SubResource("Box_290_1440_3050")
+
+[node name="BackCanvas" type="CollisionShape3D" parent="OpenTent"]
+position = Vector3(0, 0.825, 1.52)
+shape = SubResource("TentBackShape")
+
+[node name="ClosedTent" type="StaticBody3D" parent="."]
+position = Vector3(-3.65, 0, -0.8)
+rotation = Vector3(0, 0.48, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="ClosedTent"]
+position = Vector3(0, 0.64, 0)
+shape = SubResource("Box_2350_1280_2700")
+
+[node name="Model" parent="ClosedTent" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.29, 0)
+scale = Vector3(4.7, 5.8, 4.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="ClosedTent/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGold")
+surface_material_override/1 = SubResource("Sawed")
+surface_material_override/2 = SubResource("Bush")
+surface_material_override/3 = SubResource("Bush")
+
+[node name="ColdFire" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 0.55)
+rotation = Vector3(0, 0.35, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="ColdFire"]
+position = Vector3(0, 0.095, 0)
+shape = SubResource("Box_1120_190_1100")
+
+[node name="Model" parent="ColdFire" instance=ExtResource("campfire_stones")]
+position = Vector3(0, 0.1175, 0)
+scale = Vector3(2.35, 2.35, 2.35)
+rotation = Vector3(0, 0, 0)
+
+[node name="campfire_stones" parent="ColdFire/Model" index="0"]
+surface_material_override/0 = SubResource("Rock")
+
+[node name="Seat1" type="StaticBody3D" parent="."]
+position = Vector3(-1.55, 0, 0.65)
+rotation = Vector3(0, -0.2, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Seat1"]
+position = Vector3(0, 0.22, 0)
+shape = SubResource("Box_580_440_1750")
+
+[node name="Model" parent="Seat1" instance=ExtResource("log")]
+position = Vector3(0, 0.125, 0)
+scale = Vector3(2.5, 2.5, 2.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Seat1/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Seat2" type="StaticBody3D" parent="."]
+position = Vector3(2.73, 0, 0.55)
+rotation = Vector3(0, 0.19, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Seat2"]
+position = Vector3(0, 0.22, 0)
+shape = SubResource("Box_580_440_1750")
+
+[node name="Model" parent="Seat2" instance=ExtResource("log")]
+position = Vector3(0, 0.125, 0)
+scale = Vector3(2.5, 2.5, 2.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Seat2/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Seat3" type="StaticBody3D" parent="."]
+position = Vector3(0.18, 0, 2)
+rotation = Vector3(0, 1.62, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Seat3"]
+position = Vector3(0, 0.22, 0)
+shape = SubResource("Box_580_440_1750")
+
+[node name="Model" parent="Seat3" instance=ExtResource("log")]
+position = Vector3(0, 0.125, 0)
+scale = Vector3(2.5, 2.5, 2.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Seat3/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="SupplyCrate" type="StaticBody3D" parent="."]
+position = Vector3(2.35, 0, -2.2)
+rotation = Vector3(0, -0.2, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="SupplyCrate"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("Box_920_620_1700")
+
+[node name="Model" parent="SupplyCrate" instance=ExtResource("cratemedium")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="CampLamp" parent="." instance=ExtResource("lampSquareFloor")]
+position = Vector3(-2.35, 0, 2.6)
+scale = Vector3(1.8, 1.8, 1.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="CampLight" type="OmniLight3D" parent="."]
+position = Vector3(-2.3, 1.47, 2.48)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 1.05
+omni_range = 9
+
+[editable path="OpenTent/Canvas"]
+[editable path="ClosedTent/Model"]
+[editable path="ColdFire/Model"]
+[editable path="Seat1/Model"]
+[editable path="Seat2/Model"]
+[editable path="Seat3/Model"]

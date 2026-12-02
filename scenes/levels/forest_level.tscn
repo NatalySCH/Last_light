@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cmwn6heq12chw" path="res://scripts/systems/day_night.gd" id="1_0ekyl"]
 [ext_resource type="PackedScene" uid="uid://buhvysibahbg0" path="res://scenes/enemies/zombie.tscn" id="2_oaxxg"]
 [ext_resource type="Script" uid="uid://g8rsywbhal4t" path="res://scripts/enemies/zombie_spawner.gd" id="3_e35kj"]
-[ext_resource type="PackedScene" uid="uid://mewq70ojoaj1" path="res://assets/industrial/GLB format/building-a.glb" id="4_e35kj"]
 [ext_resource type="PackedScene" path="res://assets/forest/GLTF format/ground_riverStraight.glb" id="Straight"]
 [ext_resource type="PackedScene" path="res://assets/forest/GLTF format/ground_riverBend.glb" id="Bend"]
 [ext_resource type="PackedScene" path="res://assets/forest/GLTF format/bridge_wood.glb" id="Bridge"]
@@ -15,6 +14,28 @@
 [ext_resource type="PackedScene" path="res://assets/forest/GLTF format/grass.glb" id="Grass"]
 [ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/lampSquareFloor.glb" id="Lamp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ammo_pickup.tscn" id="Ammo"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/cabin.tscn" id="Cabin"]
+[ext_resource type="PackedScene" path="res://scenes/objects/abandoned_camp.tscn" id="Camp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/logging_site.tscn" id="Logging"]
+[ext_resource type="PackedScene" path="res://scenes/objects/riverside_ruins.tscn" id="Ruins"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_landmarks.tscn" id="Landmarks"]
+[ext_resource type="Script" path="res://scripts/systems/forest_audio.gd" id="ForestAudio"]
+[ext_resource type="Script" path="res://scripts/systems/forest_navigation.gd" id="ForestNavigation"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest_day.wav" id="DayAudio"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest_night.wav" id="NightAudio"]
+[ext_resource type="AudioStream" path="res://assets/audio/river.wav" id="RiverAudio"]
+
+[sub_resource type="NavigationMesh" id="ForestNavMesh"]
+geometry_parsed_geometry_type = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"forest_navigation_source"
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+agent_max_slope = 41.0
 
 [sub_resource type="StandardMaterial3D" id="ForestFloor"]
 albedo_color = Color(0.30, 0.38, 0.22, 1)
@@ -265,14 +286,12 @@ size = Vector3(100, 5, 0.35)
 [sub_resource type="BoxShape3D" id="SouthLimitShape"]
 size = Vector3(100, 5, 0.35)
 
-[node name="ForestLevel" type="Node3D" unique_id=1869329758]
+[node name="ForestLevel" type="Node3D" unique_id=1869329758 groups=["forest_navigation_source"]]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1126491397 node_paths=PackedStringArray("world_environment")]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 shadow_enabled = true
 script = ExtResource("1_0ekyl")
-DAY_DURATION = 20.0
-NIGHT_DURATION = 40.0
 world_environment = NodePath("../WorldEnvironment")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=738592419]
@@ -294,9 +313,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.0627)
 
 [node name="SpawnPoint4" type="Marker3D" parent="ZombieSpawner" unique_id=1024008273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.316492, 0, 0)
-
-[node name="building-a2" parent="." unique_id=321695214 instance=ExtResource("4_e35kj")]
-transform = Transform3D(-3.8833158, 0, 0.03535688, 0, 6.830873, 0, -0.027869966, 0, -4.926519, 12, 0, -10)
 
 [node name="Terrain" type="Node3D" parent="."]
 
@@ -561,11 +577,11 @@ material = SubResource("TrailDust")
 [node name="AmmoDrops" type="Node3D" parent="."]
 
 [node name="ShelterAmmo" parent="AmmoDrops" instance=ExtResource("Ammo")]
-position = Vector3(11.1, 0, -6.46)
+position = Vector3(10.59, 0, -6.39)
 rotation = Vector3(0, -0.27, 0)
 
-[node name="ClearingAmmo" parent="AmmoDrops" instance=ExtResource("Ammo")]
-position = Vector3(43.65, 0, -5.87)
+[node name="RuinsAmmo" parent="AmmoDrops" instance=ExtResource("Ammo")]
+position = Vector3(44.2, 0, -7.3)
 rotation = Vector3(0, 0.43, 0)
 
 [node name="TrailLights" type="Node3D" parent="."]
@@ -743,22 +759,6 @@ surface_material_override/1 = SubResource("Bark")
 position = Vector3(0, 1.05, 0)
 shape = SubResource("OakTrunk")
 
-[node name="Pine006" type="StaticBody3D" parent="ForestGrove/WestPines"]
-position = Vector3(-7.64827, 0, -8.8598)
-
-[node name="Tree" parent="ForestGrove/WestPines/Pine006" instance=ExtResource("Pine")]
-position = Vector3(0, 0.16869, 0)
-rotation = Vector3(0, -1.61545, 0)
-scale = Vector3(3.3738, 3.3738, 3.3738)
-
-[node name="tree_pineDefaultA" parent="ForestGrove/WestPines/Pine006/Tree" index="0"]
-surface_material_override/0 = SubResource("PineNeedles")
-surface_material_override/1 = SubResource("Bark")
-
-[node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/Pine006"]
-position = Vector3(0, 1.175, 0)
-shape = SubResource("PineTrunk")
-
 [node name="TallPine007" type="StaticBody3D" parent="ForestGrove/WestPines"]
 position = Vector3(-14.47588, 0, -8.72965)
 
@@ -774,22 +774,6 @@ surface_material_override/1 = SubResource("Bark")
 [node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/TallPine007"]
 position = Vector3(0, 1.64, 0)
 shape = SubResource("TallPineTrunk")
-
-[node name="Pine008" type="StaticBody3D" parent="ForestGrove/WestPines"]
-position = Vector3(-10.98086, 0, -9.50049)
-
-[node name="Tree" parent="ForestGrove/WestPines/Pine008" instance=ExtResource("Pine")]
-position = Vector3(0, 0.1948, 0)
-rotation = Vector3(0, -0.38476, 0)
-scale = Vector3(3.89599, 3.89599, 3.89599)
-
-[node name="tree_pineDefaultA" parent="ForestGrove/WestPines/Pine008/Tree" index="0"]
-surface_material_override/0 = SubResource("PineNeedles")
-surface_material_override/1 = SubResource("Bark")
-
-[node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/Pine008"]
-position = Vector3(0, 1.175, 0)
-shape = SubResource("PineTrunk")
 
 [node name="Pine009" type="StaticBody3D" parent="ForestGrove/WestPines"]
 position = Vector3(-15.41126, 0, -16.48228)
@@ -838,38 +822,6 @@ surface_material_override/1 = SubResource("Bark")
 [node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/TallPine011"]
 position = Vector3(0, 1.64, 0)
 shape = SubResource("TallPineTrunk")
-
-[node name="Pine012" type="StaticBody3D" parent="ForestGrove/WestPines"]
-position = Vector3(-8.34387, 0, -4.47171)
-
-[node name="Tree" parent="ForestGrove/WestPines/Pine012" instance=ExtResource("Pine")]
-position = Vector3(0, 0.21132, 0)
-rotation = Vector3(0, -0.7598, 0)
-scale = Vector3(4.22636, 4.22636, 4.22636)
-
-[node name="tree_pineDefaultA" parent="ForestGrove/WestPines/Pine012/Tree" index="0"]
-surface_material_override/0 = SubResource("PineNeedles")
-surface_material_override/1 = SubResource("Bark")
-
-[node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/Pine012"]
-position = Vector3(0, 1.175, 0)
-shape = SubResource("PineTrunk")
-
-[node name="Pine013" type="StaticBody3D" parent="ForestGrove/WestPines"]
-position = Vector3(-10.63169, 0, -13.65245)
-
-[node name="Tree" parent="ForestGrove/WestPines/Pine013" instance=ExtResource("Pine")]
-position = Vector3(0, 0.21934, 0)
-rotation = Vector3(0, 0.91915, 0)
-scale = Vector3(4.38676, 4.38676, 4.38676)
-
-[node name="tree_pineDefaultA" parent="ForestGrove/WestPines/Pine013/Tree" index="0"]
-surface_material_override/0 = SubResource("PineNeedles")
-surface_material_override/1 = SubResource("Bark")
-
-[node name="Trunk" type="CollisionShape3D" parent="ForestGrove/WestPines/Pine013"]
-position = Vector3(0, 1.175, 0)
-shape = SubResource("PineTrunk")
 
 [node name="Oak014" type="StaticBody3D" parent="ForestGrove/WestPines"]
 position = Vector3(-18.61409, 0, -4.03687)
@@ -4699,22 +4651,6 @@ position = Vector3(0, 1.5, 49.9)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary/SouthLimit"]
 shape = SubResource("SouthLimitShape")
 
-[node name="Boulder01" type="StaticBody3D" parent="Understory"]
-position = Vector3(-4, 0, -6.1)
-
-[node name="Rock" parent="Understory/Boulder01" instance=ExtResource("Boulder")]
-position = Vector3(0, 0.15803, 0)
-rotation = Vector3(0, 1.19417, 0)
-scale = Vector3(3.16053, 3.16053, 3.16053)
-
-[node name="rock_largeA" parent="Understory/Boulder01/Rock" index="0"]
-surface_material_override/0 = SubResource("Rock")
-surface_material_override/1 = SubResource("GrassTufts")
-
-[node name="RockCollision" type="CollisionShape3D" parent="Understory/Boulder01"]
-position = Vector3(0, -0.13, 0)
-shape = SubResource("BoulderShape")
-
 [node name="Boulder02" type="StaticBody3D" parent="Understory"]
 position = Vector3(6.3, 0, -2.4)
 
@@ -5211,6 +5147,67 @@ surface_material_override/1 = SubResource("GrassTufts")
 position = Vector3(0, -0.13, 0)
 shape = SubResource("BoulderShape")
 
+
+[node name="Shelter" parent="." instance=ExtResource("Cabin")]
+position = Vector3(12, 0, -10)
+
+[node name="AbandonedCamp" parent="." instance=ExtResource("Camp")]
+position = Vector3(-7.9, 0, -8.85)
+
+[node name="LoggingSite" parent="." instance=ExtResource("Logging")]
+position = Vector3(7.1, 0, 7.9)
+
+[node name="RiversideRuins" parent="." instance=ExtResource("Ruins")]
+position = Vector3(43.5, 0, -6)
+
+[node name="ForestLandmarks" parent="." instance=ExtResource("Landmarks")]
+
+[node name="ForestNavigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("ForestNavMesh")
+script = ExtResource("ForestNavigation")
+
+[node name="ForestAudio" type="Node3D" parent="." node_paths=PackedStringArray("cycle")]
+script = ExtResource("ForestAudio")
+cycle = NodePath("../DirectionalLight3D")
+
+[node name="Day" type="AudioStreamPlayer" parent="ForestAudio"]
+stream = ExtResource("DayAudio")
+volume_db = -16.0
+
+[node name="Night" type="AudioStreamPlayer" parent="ForestAudio"]
+stream = ExtResource("NightAudio")
+volume_db = -80.0
+
+[node name="River" type="Node3D" parent="ForestAudio"]
+
+[node name="RiverNorth" type="AudioStreamPlayer3D" parent="ForestAudio/River"]
+position = Vector3(30, -0.23, -15)
+stream = ExtResource("RiverAudio")
+volume_db = -9.0
+unit_size = 4.0
+max_distance = 19.0
+
+[node name="RiverBridge" type="AudioStreamPlayer3D" parent="ForestAudio/River"]
+position = Vector3(30, -0.23, 1)
+stream = ExtResource("RiverAudio")
+volume_db = -9.0
+unit_size = 4.0
+max_distance = 19.0
+
+[node name="RiverSouth" type="AudioStreamPlayer3D" parent="ForestAudio/River"]
+position = Vector3(30, -0.23, 24)
+stream = ExtResource("RiverAudio")
+volume_db = -9.0
+unit_size = 4.0
+max_distance = 19.0
+
+[node name="RiverEast" type="AudioStreamPlayer3D" parent="ForestAudio/River"]
+position = Vector3(42, -0.23, -20)
+stream = ExtResource("RiverAudio")
+volume_db = -9.0
+unit_size = 4.0
+max_distance = 19.0
+
 [editable path="River/Bend/RiverModel"]
 [editable path="River/SouthReach01/RiverModel"]
 [editable path="River/SouthReach02/RiverModel"]
@@ -5227,14 +5224,10 @@ shape = SubResource("BoulderShape")
 [editable path="ForestGrove/WestPines/Oak003/Tree"]
 [editable path="ForestGrove/WestPines/Pine004/Tree"]
 [editable path="ForestGrove/WestPines/Oak005/Tree"]
-[editable path="ForestGrove/WestPines/Pine006/Tree"]
 [editable path="ForestGrove/WestPines/TallPine007/Tree"]
-[editable path="ForestGrove/WestPines/Pine008/Tree"]
 [editable path="ForestGrove/WestPines/Pine009/Tree"]
 [editable path="ForestGrove/WestPines/TallPine010/Tree"]
 [editable path="ForestGrove/WestPines/TallPine011/Tree"]
-[editable path="ForestGrove/WestPines/Pine012/Tree"]
-[editable path="ForestGrove/WestPines/Pine013/Tree"]
 [editable path="ForestGrove/WestPines/Oak014/Tree"]
 [editable path="ForestGrove/NorthRidge/TallPine015/Tree"]
 [editable path="ForestGrove/NorthRidge/Oak016/Tree"]
@@ -5530,7 +5523,6 @@ shape = SubResource("BoulderShape")
 [editable path="Understory/Grass121"]
 [editable path="Understory/Grass122"]
 [editable path="Understory/Pebble123"]
-[editable path="Understory/Boulder01/Rock"]
 [editable path="Understory/Boulder02/Rock"]
 [editable path="Understory/Boulder03/Rock"]
 [editable path="Understory/Boulder04/Rock"]
