@@ -114,4 +114,7 @@ root_node = NodePath("../Head/Camera3D/characterMedium")
 libraries/PlayerAnimation = SubResource("AnimationLibrary_qek5x")
 autoplay = &"PlayerAnimation/Root_Run"
 
+[node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1387784710]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 2
 [editable path="Head/Camera3D/characterMedium"]

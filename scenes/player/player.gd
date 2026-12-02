@@ -23,6 +23,25 @@ func _ready():
     # Capturar el mouse al iniciar el juego
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func interact():
+    var ray = $Head/Camera3D/InteractionRay
+
+    # Actualizar la detección del RayCast
+    ray.force_raycast_update()
+
+    print("Se ejecuto la funcion interact()")
+
+    if ray.is_colliding():
+        var object = ray.get_collider()
+
+        print("Objeto detectado: ", object.name)
+
+        if object.has_method("interact"):
+            object.interact(self)
+        else:
+            print("El objeto no tiene la funcion interact()")
+    else:
+        print("El RayCast no detecta ningun objeto")
 
 func _unhandled_input(event):
     # Detectar el movimiento del mouse
@@ -41,6 +60,10 @@ func _unhandled_input(event):
     if event.is_action_pressed("ui_cancel"):
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func _process(_delta):
+    if Input.is_action_just_pressed("interact"):
+        print("Se detecto la tecla E")
+        interact()
 
 func _physics_process(delta):
     # Aplicar gravedad cuando el jugador está en el aire
@@ -92,6 +115,16 @@ func take_damage(damage: int):
 
         if health <= 0:
             die()
+
+
+func heal(amount: int):
+    if is_dead:
+        return
+
+    health = min(health + amount, MAX_HEALTH)
+
+    print("El jugador recupero vida.")
+    print("Vida actual: ", health, "/", MAX_HEALTH)
 
 
 func die():
