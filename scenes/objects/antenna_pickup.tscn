@@ -1,6 +1,119 @@
 [gd_scene format=3 uid="uid://n2opaty1hg7i"]
 
 [ext_resource type="PackedScene" uid="uid://ceogopvux28cn" path="res://scenes/objects/component_pickup.tscn" id="1_73swe"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/televisionAntenna.glb" id="2_receiver"]
+
+[sub_resource type="StandardMaterial3D" id="Foot"]
+albedo_color = Color(0.125, 0.185, 0.215, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="SignalBand"]
+albedo_color = Color(0.29, 0.74, 0.77, 1)
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.29, 0.74, 0.77, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Aluminium"]
+albedo_color = Color(0.73, 0.8, 0.8, 1)
+roughness = 0.72
+metallic = 0.24
+emission_enabled = true
+emission = Color(0.73, 0.8, 0.8, 1)
+emission_energy_multiplier = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Insulator"]
+albedo_color = Color(0.16, 0.23, 0.25, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="ReceiverFootMesh"]
+material = SubResource("Foot")
+size = Vector3(0.25, 0.075, 0.195)
+
+[sub_resource type="BoxMesh" id="BandMesh"]
+material = SubResource("SignalBand")
+size = Vector3(0.255, 0.02, 0.196)
+
+[sub_resource type="CylinderMesh" id="MastSocketMesh"]
+material = SubResource("Insulator")
+top_radius = 0.029
+bottom_radius = 0.039
+height = 0.09
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="MastMesh"]
+material = SubResource("Aluminium")
+top_radius = 0.012
+bottom_radius = 0.018
+height = 0.441
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CrossbarMesh"]
+material = SubResource("Aluminium")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.389
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CrossbarTipMesh"]
+material = SubResource("SignalBand")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.031
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="MastTipMesh"]
+material = SubResource("SignalBand")
+top_radius = 0.012
+bottom_radius = 0.018
+height = 0.041
+radial_segments = 8
+rings = 0
 
 [node name="ComponentPickup" unique_id=934118052 instance=ExtResource("1_73swe")]
 component_id = "antenna"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="OriginalAerial" parent="Visual" instance=ExtResource("2_receiver")]
+position = Vector3(0, 0.102, 0.062)
+scale = Vector3(1.55, 1.55, 1.55)
+
+[node name="ReceiverFoot" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.0375, 0)
+mesh = SubResource("ReceiverFootMesh")
+
+[node name="Band" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.061, 0)
+mesh = SubResource("BandMesh")
+
+[node name="MastSocket" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.12, -0.012)
+mesh = SubResource("MastSocketMesh")
+
+[node name="Mast" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.302, -0.012)
+mesh = SubResource("MastMesh")
+
+[node name="UpperCrossbar" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.389, -0.012)
+mesh = SubResource("CrossbarMesh")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="CrossbarTip1" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.185, 0.389, -0.012)
+mesh = SubResource("CrossbarTipMesh")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="CrossbarTip2" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.185, 0.389, -0.012)
+mesh = SubResource("CrossbarTipMesh")
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="MastTip" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.519, -0.012)
+mesh = SubResource("MastTipMesh")
