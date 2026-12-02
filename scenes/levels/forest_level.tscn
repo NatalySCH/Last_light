@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ammo_pickup.tscn" id="Ammo"]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/cabin.tscn" id="Cabin"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_trail_network.tscn" id="TrailNetwork"]
 [ext_resource type="PackedScene" path="res://scenes/objects/abandoned_camp.tscn" id="Camp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/logging_site.tscn" id="Logging"]
 [ext_resource type="PackedScene" path="res://scenes/objects/riverside_ruins.tscn" id="Ruins"]
@@ -293,6 +294,7 @@ transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.707
 shadow_enabled = true
 script = ExtResource("1_0ekyl")
 DAY_DURATION = 20.0
+NIGHT_DURATION = 90.0
 world_environment = NodePath("../WorldEnvironment")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=738592419]
@@ -5208,6 +5210,8 @@ stream = ExtResource("RiverAudio")
 volume_db = -9.0
 unit_size = 4.0
 max_distance = 19.0
+
+[node name="ForestTrailNetwork" parent="." instance=ExtResource("TrailNetwork")]
 
 [editable path="River/Bend/RiverModel"]
 [editable path="River/SouthReach01/RiverModel"]
