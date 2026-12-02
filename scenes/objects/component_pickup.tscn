@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ceogopvux28cn"]
+
+[ext_resource type="Script" uid="uid://683px3l8c1l6" path="res://scripts/interactables/component_pickup.gd" id="1_mkkf3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2rca"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_elucb"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="ComponentPickup" type="StaticBody3D" unique_id=934118052]
+collision_layer = 2
+script = ExtResource("1_mkkf3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=634185711]
+shape = SubResource("BoxShape3D_v2rca")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1375898298]
+mesh = SubResource("BoxMesh_elucb")

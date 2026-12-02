@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://n2opaty1hg7i"]
+
+[ext_resource type="PackedScene" uid="uid://ceogopvux28cn" path="res://scenes/objects/component_pickup.tscn" id="1_73swe"]
+
+[node name="ComponentPickup" unique_id=934118052 instance=ExtResource("1_73swe")]
+component_id = "antenna"

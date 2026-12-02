@@ -69,6 +69,14 @@ func _enter_industrial() -> void:
     player.velocity = Vector3.ZERO
 
 
-func mark_transmitter_repaired() -> void:
-    if _industrial and _awarded_through < 4:
-        _transmitter_repaired = true
+func mark_transmitter_repaired() -> bool:
+    # El transmisor solo se puede reparar en la zona industrial.
+    if not _industrial:
+        return false
+
+    # No permitir reparaciones después de completar la cuarta noche.
+    if _awarded_through >= 4:
+        return false
+
+    _transmitter_repaired = true
+    return true
