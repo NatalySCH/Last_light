@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://1r17bbgb01h6" path="res://assets/blasters/GLB format/blaster-m.glb" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://yvhouv1m4emf" path="res://assets/survivors_zombies/Model/characterMedium.fbx" id="4_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cesk3f32pyh4d" path="res://assets/survivors_zombies/Skins/survivorMaleB.png" id="5_75vfm"]
+[ext_resource type="Animation" uid="uid://cejgvhfuimi0x" path="res://assets/survivors_zombies/Animations/Root_Idle.res" id="6_0owmy"]
+[ext_resource type="Animation" uid="uid://dvu855a6335tu" path="res://assets/survivors_zombies/Animations/Root_Run.res" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2rca"]
 radius = 0.35
@@ -15,6 +17,12 @@ size = Vector3(0.15, 0.15, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0owmy"]
 albedo_texture = ExtResource("5_75vfm")
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qek5x"]
+_data = {
+&"Root_Idle": ExtResource("6_0owmy"),
+&"Root_Run": ExtResource("6_75vfm")
+}
 
 [node name="Player" type="CharacterBody3D" unique_id=7369541 groups=["player"]]
 script = ExtResource("1_8afob")
@@ -44,11 +52,66 @@ mesh = SubResource("BoxMesh_v2rca")
 [node name="blaster-m2" parent="Head/Camera3D/Weapon" unique_id=374728239 instance=ExtResource("3_gmlin")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.20000005, -0.5)
 
-[node name="characterMedium" parent="." unique_id=1980081858 instance=ExtResource("4_p47bc")]
-transform = Transform3D(0.56084216, 0, 0, 0, 0.46173376, 0, 0, 0, 0.5194593, 0, 0, 0)
+[node name="characterMedium" parent="Head/Camera3D" unique_id=1980081858 instance=ExtResource("4_p47bc")]
+transform = Transform3D(0.56084216, 0, 0, 0, 0.46173376, 0, 0, 0, 0.5194593, 0, -1.4530295, 0)
 
-[node name="characterMedium" parent="characterMedium/Root/Skeleton3D" parent_id_path=PackedInt32Array(1980081858, 258134769) index="0" unique_id=2040034300]
+[node name="Skeleton3D" parent="Head/Camera3D/characterMedium/Root" parent_id_path=PackedInt32Array(1980081858, 1087668272) index="0" unique_id=258134769]
+bones/0/position = Vector3(0.0016409211, -0.0050142338, 0.005014671)
+bones/0/rotation = Quaternion(-0.546343, -0.44889808, 0.54634315, 0.44889772)
+bones/1/rotation = Quaternion(-0.5074376, 0.5081534, -0.49198335, -0.49217856)
+bones/2/rotation = Quaternion(0.01558506, -0.002064058, 0.9946271, -0.10232167)
+bones/3/rotation = Quaternion(0.94612885, -0.021870958, 0.07550286, -0.31410387)
+bones/5/rotation = Quaternion(0.50000006, 0.49999994, -0.49999988, 0.5000001)
+bones/7/position = Vector3(-0.006179583, -0.0058670086, 0.0020415406)
+bones/7/rotation = Quaternion(-0.70710695, 9.415693e-08, 0.7071066, 9.4157e-08)
+bones/9/position = Vector3(-0.0016939202, 0.00683784, 0.0037328522)
+bones/9/rotation = Quaternion(-0.31211445, -0.6344957, 0.3121146, 0.6344953)
+bones/10/rotation = Quaternion(-0.5077612, 0.5079757, -0.491652, -0.49235934)
+bones/11/rotation = Quaternion(0.028048145, 0.12106704, 0.9872283, 0.09968154)
+bones/12/rotation = Quaternion(0.9481119, 0.011444977, -0.044092946, -0.31465647)
+bones/14/rotation = Quaternion(0.55663097, 0.43607575, -0.55663073, 0.4360759)
+bones/16/position = Vector3(-0.0061795833, -0.0058073215, -0.001578301)
+bones/16/rotation = Quaternion(-0.70710695, 9.415693e-08, 0.7071066, 9.4157e-08)
+bones/18/position = Vector3(-5.4567005e-05, -0.00024301039, 0.014758754)
+bones/18/rotation = Quaternion(0.008642591, 0.70705247, -0.7070539, 0.008774124)
+bones/19/rotation = Quaternion(5.2898486e-05, -0.027772393, 0.9996133, 0.0014451931)
+bones/20/rotation = Quaternion(0.09692547, -0.0019708597, -0.016242273, 0.9951572)
+bones/21/rotation = Quaternion(0.06234841, -0.044852853, -0.0028048106, 0.9970421)
+bones/22/rotation = Quaternion(0.09409423, -3.9099857e-09, -2.640992e-10, 0.9955634)
+bones/23/rotation = Quaternion(0.07788051, -2.9974886e-05, -0.00011036734, 0.9969628)
+bones/24/rotation = Quaternion(-0.2404913, 0.0016101613, 0.005257401, 0.9706358)
+bones/26/rotation = Quaternion(0.5868819, 0.4106535, 0.5482946, -0.43163225)
+bones/27/rotation = Quaternion(-0.35020867, 0.7480841, -0.2435061, 0.5083589)
+bones/28/rotation = Quaternion(0.4211228, -0.15693796, -0.09655204, 0.88809)
+bones/29/rotation = Quaternion(-0.0137878135, 0.72419775, -0.032277856, 0.68869853)
+bones/31/rotation = Quaternion(0.7160408, 0.046869874, -0.00562457, 0.6964605)
+bones/32/rotation = Quaternion(0.41093537, -0.027859448, 0.012505442, 0.91115296)
+bones/34/rotation = Quaternion(-0.20212212, 0.7017286, 0.3565596, 0.5827426)
+bones/35/rotation = Quaternion(0.3956746, -0.031024838, 0.046305973, 0.9166978)
+bones/37/rotation = Quaternion(0.67818654, -0.48571, 0.46352893, 0.29881394)
+bones/38/rotation = Quaternion(0.21773188, 0.8256457, 0.3726888, -0.36332524)
+bones/39/rotation = Quaternion(-0.1452806, 0.015416809, 0.4646615, 0.87335306)
+bones/40/rotation = Quaternion(-0.0106843915, 0.11314491, -0.03332727, 0.992962)
+bones/42/rotation = Quaternion(-0.81118643, 0.039263137, 0.0063708834, 0.5834334)
+bones/43/rotation = Quaternion(-0.4109373, -0.02785813, -0.012504919, 0.91115206)
+bones/45/rotation = Quaternion(-0.2317005, 0.80165285, -0.34581512, -0.4290449)
+bones/46/rotation = Quaternion(-0.39722016, 0.007768823, 0.17114542, 0.9015903)
+bones/48/rotation = Quaternion(0.7677111, 0.07227059, 0.11044578, 0.6270553)
+bones/49/rotation = Quaternion(0.6121854, 0.024846792, 0.22855324, 0.75655484)
+bones/50/rotation = Quaternion(-0.5199885, -0.18870975, -0.20725806, 0.80687344)
+bones/51/rotation = Quaternion(-0.01981986, 0.9522864, -0.29825494, 0.061659332)
+bones/53/rotation = Quaternion(0.98558235, -0.026654784, -0.1233702, -0.11268041)
+bones/54/rotation = Quaternion(0.37533793, 0.01063025, -0.1598439, 0.9129394)
+bones/55/rotation = Quaternion(-0.49877313, 0.14124483, 0.13677731, 0.84413695)
+bones/56/rotation = Quaternion(0.024986815, 0.9111095, -0.4104057, -0.028674388)
+
+[node name="characterMedium" parent="Head/Camera3D/characterMedium/Root/Skeleton3D" index="0" unique_id=2040034300]
 transform = Transform3D(-0.99837047, 0.057066597, 6.802868e-09, -0.057066597, -0.9983704, -2.3822429e-07, -6.8028685e-09, -2.3822432e-07, 0.9999999, 0, 0, 0)
 surface_material_override/0 = SubResource("StandardMaterial3D_0owmy")
 
-[editable path="characterMedium"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=371658867]
+root_node = NodePath("../Head/Camera3D/characterMedium")
+libraries/PlayerAnimation = SubResource("AnimationLibrary_qek5x")
+autoplay = &"PlayerAnimation/Root_Run"
+
+[editable path="Head/Camera3D/characterMedium"]
