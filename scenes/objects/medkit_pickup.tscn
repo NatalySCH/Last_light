@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bc2urhcwi0q3"]
+
+[ext_resource type="Script" uid="uid://cfmr2yr07u2rs" path="res://scripts/interactables/medkit_pickup.gd" id="1_4uuoq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v2rca"]
+size = Vector3(0.6, 0.35, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_elucb"]
+size = Vector3(0.12, 0.12, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keddm"]
+albedo_color = Color(0.6745098, 0, 0.1254902, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxs3h"]
+size = Vector3(0.7, 0.45, 0.5)
+
+[node name="MedkitPickup" type="StaticBody3D" unique_id=1466511159]
+collision_layer = 2
+script = ExtResource("1_4uuoq")
+
+[node name="Visual" type="Node3D" parent="." unique_id=978895593]
+
+[node name="Box" type="MeshInstance3D" parent="Visual" unique_id=585993753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("BoxMesh_v2rca")
+
+[node name="Cross" type="MeshInstance3D" parent="Visual" unique_id=1759134753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.205)
+mesh = SubResource("BoxMesh_elucb")
+surface_material_override/0 = SubResource("StandardMaterial3D_keddm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519196661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_sxs3h")

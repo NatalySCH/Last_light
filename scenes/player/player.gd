@@ -117,14 +117,21 @@ func take_damage(damage: int):
             die()
 
 
-func heal(amount: int):
+func heal(amount: int) -> int:
     if is_dead:
-        return
+        return 0
+
+    var previous_health = health
 
     health = min(health + amount, MAX_HEALTH)
 
-    print("El jugador recupero vida.")
-    print("Vida actual: ", health, "/", MAX_HEALTH)
+    var healed_amount = health - previous_health
+
+    if healed_amount > 0:
+        print("El jugador recupero ", healed_amount, " puntos de vida.")
+        print("Vida actual: ", health, "/", MAX_HEALTH)
+
+    return healed_amount
 
 
 func die():
