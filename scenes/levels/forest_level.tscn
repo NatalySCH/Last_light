@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://5kx47my37pos"]
 
 [ext_resource type="Script" uid="uid://cmwn6heq12chw" path="res://scripts/systems/day_night.gd" id="1_0ekyl"]
-[ext_resource type="PackedScene" uid="uid://c6nf2umfd2tw1" path="res://scenes/objects/cabin.tscn" id="1_84lyy"]
 [ext_resource type="PackedScene" uid="uid://buhvysibahbg0" path="res://scenes/enemies/zombie.tscn" id="2_oaxxg"]
 [ext_resource type="Script" uid="uid://g8rsywbhal4t" path="res://scripts/enemies/zombie_spawner.gd" id="3_e35kj"]
+[ext_resource type="PackedScene" uid="uid://mewq70ojoaj1" path="res://assets/industrial/GLB format/building-a.glb" id="4_e35kj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d8slm"]
 size = Vector3(50, 1, 50)
@@ -52,9 +52,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -5)
 mesh = SubResource("BoxMesh_v2rca")
 surface_material_override/0 = SubResource("StandardMaterial3D_elucb")
 
-[node name="Cabin" parent="." unique_id=328559208 instance=ExtResource("1_84lyy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -10)
-
 [node name="ZombieSpawner" type="Node3D" parent="." unique_id=1191291158 node_paths=PackedStringArray("day_night")]
 script = ExtResource("3_e35kj")
 zombie_scene = ExtResource("2_oaxxg")
@@ -71,3 +68,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.0627)
 
 [node name="SpawnPoint4" type="Marker3D" parent="ZombieSpawner" unique_id=1024008273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.316492, 0, 0)
+
+[node name="building-a2" parent="." unique_id=321695214 instance=ExtResource("4_e35kj")]
+transform = Transform3D(-3.8833158, 0, 0.03535688, 0, 6.830873, 0, -0.027869966, 0, -4.926519, 12, 0, -10)
