@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmwn6heq12chw" path="res://scripts/systems/day_night.gd" id="1_0ekyl"]
 [ext_resource type="PackedScene" uid="uid://c6nf2umfd2tw1" path="res://scenes/objects/cabin.tscn" id="1_84lyy"]
 [ext_resource type="PackedScene" uid="uid://buhvysibahbg0" path="res://scenes/enemies/zombie.tscn" id="2_oaxxg"]
+[ext_resource type="Script" uid="uid://g8rsywbhal4t" path="res://scripts/enemies/zombie_spawner.gd" id="3_e35kj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d8slm"]
 size = Vector3(50, 1, 50)
@@ -39,6 +40,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_0wfyh")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1126491397 node_paths=PackedStringArray("world_environment")]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 script = ExtResource("1_0ekyl")
+DAY_DURATION = 20.0
+NIGHT_DURATION = 40.0
 world_environment = NodePath("../WorldEnvironment")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=738592419]
@@ -52,5 +55,19 @@ surface_material_override/0 = SubResource("StandardMaterial3D_elucb")
 [node name="Cabin" parent="." unique_id=328559208 instance=ExtResource("1_84lyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -10)
 
-[node name="Zombie" parent="." unique_id=504783992 instance=ExtResource("2_oaxxg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+[node name="ZombieSpawner" type="Node3D" parent="." unique_id=1191291158 node_paths=PackedStringArray("day_night")]
+script = ExtResource("3_e35kj")
+zombie_scene = ExtResource("2_oaxxg")
+day_night = NodePath("../DirectionalLight3D")
+
+[node name="SpawnPoint1" type="Marker3D" parent="ZombieSpawner" unique_id=22260788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.78714)
+
+[node name="SpawnPoint2" type="Marker3D" parent="ZombieSpawner" unique_id=683173627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.620605, 0, 0)
+
+[node name="SpawnPoint3" type="Marker3D" parent="ZombieSpawner" unique_id=1390437063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.0627)
+
+[node name="SpawnPoint4" type="Marker3D" parent="ZombieSpawner" unique_id=1024008273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.316492, 0, 0)

@@ -13,6 +13,7 @@ var attack_timer = 0.0
 func _ready():
     # Busca al jugador por el grupo "player"
     player = get_tree().get_first_node_in_group("player")
+    add_to_group("zombies")
 
 func _physics_process(delta):
     # Gravedad
