@@ -30,4 +30,4 @@ func update_health():
 
 
 func update_ammo():
-    ammo_text.text = "MUNICION: " + str(weapon.current_ammo) + " / 12"
+    ammo_text.text = "MUNICION: " + str(weapon.current_ammo) + " / " + str(weapon.reserve_ammo)

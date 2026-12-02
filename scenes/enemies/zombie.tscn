@@ -40,7 +40,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_elucb")
 [node name="characterMedium" parent="." unique_id=1980081858 instance=ExtResource("2_rdvt3")]
 transform = Transform3D(0.56084216, 0, 0, 0, 0.46173376, 0, 0, 0, 0.5194593, 0, 0, 0)
 
-[node name="Skeleton3D" parent="characterMedium/Root" parent_id_path=PackedInt32Array(1980081858, 1087668272) index="0" unique_id=258134769]
+[node name="Skeleton3D" parent="characterMedium/Root" parent_id_path=PackedInt32Array(1980081858, 18993171) index="0" unique_id=1624766128]
 bones/0/position = Vector3(0.0018387488, 0.0072011794, 0.006477501)
 bones/0/rotation = Quaternion(0.1000741, -0.69998956, -0.1000742, 0.69998926)
 bones/1/rotation = Quaternion(-0.507439, 0.50815195, -0.49198478, -0.49217713)
@@ -82,11 +82,11 @@ bones/54/rotation = Quaternion(0.35941443, 0.010718047, -0.15306263, 0.9204773)
 bones/55/rotation = Quaternion(-0.62103987, 0.12048486, 0.15385176, 0.75902736)
 bones/56/rotation = Quaternion(0.028262626, 0.9539409, -0.29757366, -0.025452439)
 
-[node name="characterMedium" parent="characterMedium/Root/Skeleton3D" index="0" unique_id=2040034300]
+[node name="characterMedium" parent="characterMedium/Root/Skeleton3D" index="0" unique_id=1896520261]
 transform = Transform3D(-0.99837047, 0.057066597, 6.802868e-09, -0.057066597, -0.9983704, -2.3822429e-07, -6.8028685e-09, -2.3822432e-07, 0.9999999, 0, 0, 0)
 surface_material_override/0 = SubResource("StandardMaterial3D_svm3a")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="characterMedium/Root" parent_id_path=PackedInt32Array(1980081858, 1087668272) index="1" unique_id=1370037948]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="characterMedium/Root" parent_id_path=PackedInt32Array(1980081858, 18993171) index="1" unique_id=1370037948]
 root_node = NodePath("../..")
 libraries/ZombieAnimation = SubResource("AnimationLibrary_bgxja")
 autoplay = &"ZombieAnimation/Root_Run"
