@@ -1,0 +1,335 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/stump_old.glb" id="stump_old"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tree_tall_fall.glb" id="tree_tall_fall"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/log_large.glb" id="log_large"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/log_stack.glb" id="log_stack"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/fence_planks.glb" id="fence_planks"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/lampSquareFloor.glb" id="lampSquareFloor"]
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.21, 0.37, 0.255, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Bush"]
+albedo_color = Color(0.32, 0.43, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.4, 0.44, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasRed"]
+albedo_color = Color(0.53, 0.23, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGold"]
+albedo_color = Color(0.53, 0.44, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.33, 0.25, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Sawed"]
+albedo_color = Color(0.58, 0.43, 0.26, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.42, 0.43, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Earth"]
+albedo_color = Color(0.36, 0.3, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Box_810_675_837"]
+size = Vector3(0.81, 0.675, 0.837)
+
+[sub_resource type="BoxShape3D" id="Box_720_600_744"]
+size = Vector3(0.72, 0.6, 0.744)
+
+[sub_resource type="BoxShape3D" id="Box_795_662_822"]
+size = Vector3(0.795, 0.6625, 0.8215)
+
+[sub_resource type="BoxShape3D" id="Box_705_588_728"]
+size = Vector3(0.705, 0.5875, 0.7285)
+
+[sub_resource type="BoxShape3D" id="Box_690_575_713"]
+size = Vector3(0.69, 0.575, 0.713)
+
+[sub_resource type="BoxShape3D" id="Box_520_420_4000"]
+size = Vector3(0.52, 0.42, 4)
+
+[sub_resource type="BoxShape3D" id="Box_2480_950_1220"]
+size = Vector3(2.48, 0.95, 1.22)
+
+[sub_resource type="BoxShape3D" id="Box_1510_1220_2550"]
+size = Vector3(1.51, 1.22, 2.55)
+
+[sub_resource type="BoxShape3D" id="Box_2060_980_240"]
+size = Vector3(2.06, 0.98, 0.24)
+
+[node name="LoggingSite" type="Node3D"]
+
+[node name="SiteName" type="Label3D" parent="."]
+position = Vector3(0, 2, -1.95)
+text = "Zona de tala"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="Stump1" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 0, -0.15)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Stump1"]
+position = Vector3(0, 0.3375, 0)
+shape = SubResource("Box_810_675_837")
+
+[node name="Model" parent="Stump1" instance=ExtResource("stump_old")]
+position = Vector3(0, 0.135, 0)
+scale = Vector3(2.7, 2.7, 2.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="stump_old" parent="Stump1/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+
+[node name="Stump2" type="StaticBody3D" parent="."]
+position = Vector3(-2.8, 0, 3.35)
+rotation = Vector3(0, 1, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Stump2"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("Box_720_600_744")
+
+[node name="Model" parent="Stump2" instance=ExtResource("stump_old")]
+position = Vector3(0, 0.12, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="stump_old" parent="Stump2/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+
+[node name="Stump3" type="StaticBody3D" parent="."]
+position = Vector3(3.45, 0, 1.7)
+rotation = Vector3(0, 2, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Stump3"]
+position = Vector3(0, 0.33125, 0)
+shape = SubResource("Box_795_662_822")
+
+[node name="Model" parent="Stump3" instance=ExtResource("stump_old")]
+position = Vector3(0, 0.1325, 0)
+scale = Vector3(2.65, 2.65, 2.65)
+rotation = Vector3(0, 0, 0)
+
+[node name="stump_old" parent="Stump3/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+
+[node name="Stump4" type="StaticBody3D" parent="."]
+position = Vector3(1.3, 0, 4.2)
+rotation = Vector3(0, 0.8, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Stump4"]
+position = Vector3(0, 0.29375, 0)
+shape = SubResource("Box_705_588_728")
+
+[node name="Model" parent="Stump4" instance=ExtResource("stump_old")]
+position = Vector3(0, 0.1175, 0)
+scale = Vector3(2.35, 2.35, 2.35)
+rotation = Vector3(0, 0, 0)
+
+[node name="stump_old" parent="Stump4/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+
+[node name="Stump5" type="StaticBody3D" parent="."]
+position = Vector3(4.2, 0, -0.75)
+rotation = Vector3(0, 2.9, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Stump5"]
+position = Vector3(0, 0.2875, 0)
+shape = SubResource("Box_690_575_713")
+
+[node name="Model" parent="Stump5" instance=ExtResource("stump_old")]
+position = Vector3(0, 0.115, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+rotation = Vector3(0, 0, 0)
+
+[node name="stump_old" parent="Stump5/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+
+[node name="FelledTree" type="StaticBody3D" parent="."]
+position = Vector3(-2.85, 0.22, 1.45)
+rotation = Vector3(0, -1.35, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="FelledTree"]
+position = Vector3(0, 0.1, 2.1)
+shape = SubResource("Box_520_420_4000")
+
+[node name="Model" parent="FelledTree" instance=ExtResource("tree_tall_fall")]
+position = Vector3(0, 0, 0)
+scale = Vector3(2.9, 2.9, 2.9)
+rotation = Vector3(1.5708, 0, 0)
+
+[node name="tree_tall_fall" parent="FelledTree/Model" index="0"]
+surface_material_override/0 = SubResource("Leaf")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="HeavyLog" type="StaticBody3D" parent="."]
+position = Vector3(3.3, 0, 3.2)
+rotation = Vector3(0, -0.48, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="HeavyLog"]
+position = Vector3(0, 0.47, 0.04)
+shape = SubResource("Box_2480_950_1220")
+
+[node name="Model" parent="HeavyLog" instance=ExtResource("log_large")]
+position = Vector3(0, 0.125, 0)
+scale = Vector3(2.5, 2.5, 2.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="log_large" parent="HeavyLog/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="TimberStack" type="StaticBody3D" parent="."]
+position = Vector3(3.1, 0, 0.25)
+rotation = Vector3(0, 0.48, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="TimberStack"]
+position = Vector3(0, 0.61, 0)
+shape = SubResource("Box_1510_1220_2550")
+
+[node name="Model" parent="TimberStack" instance=ExtResource("log_stack")]
+position = Vector3(0, 0.185, 0)
+scale = Vector3(3.7, 3.7, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="log_stack" parent="TimberStack/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Fence1" type="StaticBody3D" parent="."]
+position = Vector3(-3.55, 0, -1.6)
+rotation = Vector3(0, 0.09, 0)
+
+[node name="Planks" parent="Fence1" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence1/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence1"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="Fence2" type="StaticBody3D" parent="."]
+position = Vector3(-1.45, 0, -1.5)
+rotation = Vector3(0, -0.05, 0)
+
+[node name="Planks" parent="Fence2" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence2/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence2"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="Fence3" type="StaticBody3D" parent="."]
+position = Vector3(2.05, 0, -1.6)
+rotation = Vector3(0, 0.06, 0)
+
+[node name="Planks" parent="Fence3" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence3/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence3"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="Fence4" type="StaticBody3D" parent="."]
+position = Vector3(4.05, 0, -1.25)
+rotation = Vector3(0, -0.21, 0)
+
+[node name="Planks" parent="Fence4" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence4/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence4"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="Fence5" type="StaticBody3D" parent="."]
+position = Vector3(5.1, 0, 0.28)
+rotation = Vector3(0, -1.49, 0)
+
+[node name="Planks" parent="Fence5" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence5/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence5"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="Fence6" type="StaticBody3D" parent="."]
+position = Vector3(-4.4, 0, 1.5)
+rotation = Vector3(0, 1.45, 0)
+
+[node name="Planks" parent="Fence6" instance=ExtResource("fence_planks")]
+position = Vector3(0, 0.145, 1.004)
+scale = Vector3(2.1, 2.9, 2.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="fence_planks" parent="Fence6/Planks" index="0"]
+surface_material_override/0 = SubResource("Sawed")
+
+[node name="Boards" type="CollisionShape3D" parent="Fence6"]
+position = Vector3(0, 0.49, 0)
+shape = SubResource("Box_2060_980_240")
+
+[node name="WorkLamp" parent="." instance=ExtResource("lampSquareFloor")]
+position = Vector3(2.92, 0, -2.12)
+scale = Vector3(1.6, 1.6, 1.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="WorkLight" type="OmniLight3D" parent="."]
+position = Vector3(3, 1.3, -2.18)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 0.9
+omni_range = 8.5
+
+[editable path="Stump1/Model"]
+[editable path="Stump2/Model"]
+[editable path="Stump3/Model"]
+[editable path="Stump4/Model"]
+[editable path="Stump5/Model"]
+[editable path="FelledTree/Model"]
+[editable path="HeavyLog/Model"]
+[editable path="TimberStack/Model"]
+[editable path="Fence1/Planks"]
+[editable path="Fence2/Planks"]
+[editable path="Fence3/Planks"]
+[editable path="Fence4/Planks"]
+[editable path="Fence5/Planks"]
+[editable path="Fence6/Planks"]

@@ -1,0 +1,857 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/industrial/GLB format/water-tower.glb" id="watertower"]
+[ext_resource type="PackedScene" path="res://assets/industrial/GLB format/Radio tower by Poly by Google - eWEYV9ppUjv.glb" id="RadiotowerbyPolybyGoogleeWEYV9ppUjv"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/cliff_blockSlope_rock.glb" id="cliff_blockSlope_rock"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/cliff_diagonal_rock.glb" id="cliff_diagonal_rock"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/plant_bushSmall.glb" id="plant_bushSmall"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/plant_bush.glb" id="plant_bush"]
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.21, 0.37, 0.255, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Bush"]
+albedo_color = Color(0.32, 0.43, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.4, 0.44, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasRed"]
+albedo_color = Color(0.53, 0.23, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGold"]
+albedo_color = Color(0.53, 0.44, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.33, 0.25, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Sawed"]
+albedo_color = Color(0.58, 0.43, 0.26, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.42, 0.43, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Earth"]
+albedo_color = Color(0.36, 0.3, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CliffBase"]
+albedo_color = Color(0.36, 0.39, 0.39, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CliffTop"]
+albedo_color = Color(0.3, 0.36, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Box_540_3460_530"]
+size = Vector3(0.54, 3.46, 0.53)
+
+[sub_resource type="BoxShape3D" id="Box_650_1020_650"]
+size = Vector3(0.65, 1.02, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="BeaconMaterial"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.25, 0.10, 1)
+emission_enabled = true
+emission = Color(1, 0.18, 0.06, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="BeaconMesh"]
+radius = 0.12
+height = 0.24
+material = SubResource("BeaconMaterial")
+
+[node name="ForestLandmarks" type="Node3D"]
+
+[node name="WaterTower" type="StaticBody3D" parent="."]
+position = Vector3(3.9, 0, -13.1)
+
+[node name="Tank" parent="WaterTower" instance=ExtResource("watertower")]
+position = Vector3(0, 0, 0)
+scale = Vector3(4, 4, 4)
+rotation = Vector3(0, 0, 0)
+
+[node name="WestBack" type="CollisionShape3D" parent="WaterTower"]
+position = Vector3(-1.32, 1.73, -1.1)
+shape = SubResource("Box_540_3460_530")
+
+[node name="WestFront" type="CollisionShape3D" parent="WaterTower"]
+position = Vector3(-1.32, 1.73, 1.1)
+shape = SubResource("Box_540_3460_530")
+
+[node name="EastBack" type="CollisionShape3D" parent="WaterTower"]
+position = Vector3(1.32, 1.73, -1.1)
+shape = SubResource("Box_540_3460_530")
+
+[node name="EastFront" type="CollisionShape3D" parent="WaterTower"]
+position = Vector3(1.32, 1.73, 1.1)
+shape = SubResource("Box_540_3460_530")
+
+[node name="TankLabel" type="Label3D" parent="WaterTower"]
+position = Vector3(0, 2.45, 1.9)
+text = "Depósito de agua"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="ShelterRelay" type="StaticBody3D" parent="."]
+position = Vector3(21.4, 0, -11.1)
+
+[node name="RadioTower" parent="ShelterRelay" instance=ExtResource("RadiotowerbyPolybyGoogleeWEYV9ppUjv")]
+position = Vector3(-0.08, 0.14592, 0.18)
+scale = Vector3(0.57, 0.57, 0.57)
+rotation = Vector3(0, 0, 0)
+
+[node name="Footing1" type="CollisionShape3D" parent="ShelterRelay"]
+position = Vector3(-1.0718, 0.51, 1.6791)
+shape = SubResource("Box_650_1020_650")
+
+[node name="Footing2" type="CollisionShape3D" parent="ShelterRelay"]
+position = Vector3(-1.049, 0.51, -1.73235)
+shape = SubResource("Box_650_1020_650")
+
+[node name="Footing3" type="CollisionShape3D" parent="ShelterRelay"]
+position = Vector3(1.7611, 0.51, -0.01152)
+shape = SubResource("Box_650_1020_650")
+
+[node name="TransmitterLink" type="Marker3D" parent="ShelterRelay"]
+position = Vector3(0.25, 1, 0)
+
+[node name="RelayLabel" type="Label3D" parent="ShelterRelay"]
+position = Vector3(0, 2.45, 2)
+text = "Repetidora del refugio"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="Beacon" type="OmniLight3D" parent="ShelterRelay"]
+position = Vector3(0.3, 17.3, 0)
+light_color = Color(1, 0.28, 0.15, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="RelayBeaconLens" type="MeshInstance3D" parent="ShelterRelay"]
+position = Vector3(-0.08, 19.53, 0.18)
+mesh = SubResource("BeaconMesh")
+
+[node name="RockySlope01" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-55, -3.05, -46)
+scale = Vector3(15, 15, 11.85)
+rotation = Vector3(0, -1.04605, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope01" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope02" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-43, -2.85, -57)
+scale = Vector3(19, 19, 15.01)
+rotation = Vector3(0, -0.42504, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope02" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope03" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(-28, -2.6, -59)
+scale = Vector3(21, 24, 16.59)
+rotation = Vector3(0, -2.33259, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope03" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope04" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-13, -2.85, -62)
+scale = Vector3(19, 19, 15.01)
+rotation = Vector3(0, 2.59642, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope04" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope05" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(4, -2.55, -64)
+scale = Vector3(23, 25, 18.17)
+rotation = Vector3(0, -1.41419, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope05" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope06" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(22, -2.8, -63)
+scale = Vector3(18, 20, 14.22)
+rotation = Vector3(0, -2.19196, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope06" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope07" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(41, -2.5, -62)
+scale = Vector3(23, 26, 18.17)
+rotation = Vector3(0, -2.44001, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope07" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope08" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(58, -2.75, -53)
+scale = Vector3(22, 21, 17.38)
+rotation = Vector3(0, -1.47967, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope08" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope09" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(61, -2.85, -33)
+scale = Vector3(17, 19, 13.43)
+rotation = Vector3(0, -1.9562, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope09" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope10" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-61, -2.9, -29)
+scale = Vector3(19, 18, 15.01)
+rotation = Vector3(0, 1.03769, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope10" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope11" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-62, -3.05, -11)
+scale = Vector3(20, 15, 15.8)
+rotation = Vector3(0, -1.56625, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope11" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope12" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(-63, -2.95, 7)
+scale = Vector3(21, 17, 16.59)
+rotation = Vector3(0, -3.04236, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope12" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope13" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-65, -3.1, 25)
+scale = Vector3(19, 14, 15.01)
+rotation = Vector3(0, 2.92463, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope13" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope14" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-62, -2.85, 43)
+scale = Vector3(19, 19, 15.01)
+rotation = Vector3(0, 1.83647, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope14" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope15" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(59, -3.2, -2)
+scale = Vector3(13, 12, 10.27)
+rotation = Vector3(0, 2.73342, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope15" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope16" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(62, -3.05, 14)
+scale = Vector3(17, 15, 13.43)
+rotation = Vector3(0, 0.1019, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope16" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope17" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(63, -3.1, 34)
+scale = Vector3(15, 14, 11.85)
+rotation = Vector3(0, 1.10164, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope17" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope18" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(56, -2.95, 55)
+scale = Vector3(19, 17, 15.01)
+rotation = Vector3(0, 1.34449, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope18" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope19" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-48, -2.9, 59)
+scale = Vector3(23, 18, 18.17)
+rotation = Vector3(0, 2.49018, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope19" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope20" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(-28, -2.95, 63)
+scale = Vector3(20, 17, 15.8)
+rotation = Vector3(0, 2.91191, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope20" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope21" parent="." instance=ExtResource("cliff_diagonal_rock")]
+position = Vector3(-7, -2.8, 61)
+scale = Vector3(20, 20, 15.8)
+rotation = Vector3(0, 0.04109, 0)
+
+[node name="cliff_diagonal_rock" parent="RockySlope21" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+
+[node name="RockySlope22" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(13, -2.95, 63)
+scale = Vector3(22, 17, 17.38)
+rotation = Vector3(0, 0.49856, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope22" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="RockySlope23" parent="." instance=ExtResource("cliff_blockSlope_rock")]
+position = Vector3(44, -3.1, 62)
+scale = Vector3(17, 14, 13.43)
+rotation = Vector3(0, -1.2427, 0)
+
+[node name="cliff_blockSlope_rock" parent="RockySlope23" index="0"]
+surface_material_override/0 = SubResource("CliffBase")
+surface_material_override/1 = SubResource("CliffTop")
+
+[node name="Shrub00" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(25.25189, 0.12786, 36.23378)
+scale = Vector3(2.55721, 2.55721, 2.55721)
+rotation = Vector3(0, -2.85662, 0)
+
+[node name="plant_bushSmall" parent="Shrub00" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub01" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(25.30403, 0.12542, 26.45018)
+scale = Vector3(2.50832, 2.50832, 2.50832)
+rotation = Vector3(0, -0.1944, 0)
+
+[node name="plant_bush" parent="Shrub01" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub02" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(25.12641, 0.1014, 24.67707)
+scale = Vector3(2.02796, 2.02796, 2.02796)
+rotation = Vector3(0, -2.72196, 0)
+
+[node name="plant_bush" parent="Shrub02" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub03" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(34.82602, 0.15394, 47.67912)
+scale = Vector3(3.07887, 3.07887, 3.07887)
+rotation = Vector3(0, -0.19179, 0)
+
+[node name="plant_bushSmall" parent="Shrub03" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub04" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(25.2822, 0.12238, 12.9918)
+scale = Vector3(2.44754, 2.44754, 2.44754)
+rotation = Vector3(0, 0.16361, 0)
+
+[node name="plant_bush" parent="Shrub04" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub05" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.88343, 0.17542, 40.97014)
+scale = Vector3(3.50834, 3.50834, 3.50834)
+rotation = Vector3(0, 2.81281, 0)
+
+[node name="plant_bush" parent="Shrub05" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub06" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(34.8075, 0.11269, 12.2509)
+scale = Vector3(2.25371, 2.25371, 2.25371)
+rotation = Vector3(0, 1.90333, 0)
+
+[node name="plant_bushSmall" parent="Shrub06" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub07" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.62164, 0.14601, 9.96997)
+scale = Vector3(2.92012, 2.92012, 2.92012)
+rotation = Vector3(0, 2.78497, 0)
+
+[node name="plant_bush" parent="Shrub07" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub08" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.64917, 0.14184, 38.28757)
+scale = Vector3(2.83687, 2.83687, 2.83687)
+rotation = Vector3(0, -0.37058, 0)
+
+[node name="plant_bush" parent="Shrub08" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub09" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(24.95103, 0.1571, 13.60812)
+scale = Vector3(3.14208, 3.14208, 3.14208)
+rotation = Vector3(0, -1.5826, 0)
+
+[node name="plant_bushSmall" parent="Shrub09" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub10" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(24.99075, 0.11043, 7.25288)
+scale = Vector3(2.20866, 2.20866, 2.20866)
+rotation = Vector3(0, -0.66308, 0)
+
+[node name="plant_bush" parent="Shrub10" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub11" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.69091, 0.16811, 23.98657)
+scale = Vector3(3.36211, 3.36211, 3.36211)
+rotation = Vector3(0, -0.90735, 0)
+
+[node name="plant_bush" parent="Shrub11" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub12" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(34.99378, 0.10198, 32.98372)
+scale = Vector3(2.03952, 2.03952, 2.03952)
+rotation = Vector3(0, -0.57047, 0)
+
+[node name="plant_bushSmall" parent="Shrub12" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub13" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(25.18958, 0.16366, 4.99762)
+scale = Vector3(3.27329, 3.27329, 3.27329)
+rotation = Vector3(0, 1.18415, 0)
+
+[node name="plant_bush" parent="Shrub13" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub14" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(25.0941, 0.1196, 31.98425)
+scale = Vector3(2.39196, 2.39196, 2.39196)
+rotation = Vector3(0, 1.77594, 0)
+
+[node name="plant_bush" parent="Shrub14" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub15" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(34.72763, 0.11464, 35.46456)
+scale = Vector3(2.29278, 2.29278, 2.29278)
+rotation = Vector3(0, -1.23835, 0)
+
+[node name="plant_bushSmall" parent="Shrub15" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub16" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.60371, 0.1006, 28.1614)
+scale = Vector3(2.01207, 2.01207, 2.01207)
+rotation = Vector3(0, 1.18987, 0)
+
+[node name="plant_bush" parent="Shrub16" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub17" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(24.91853, 0.11324, 9.28406)
+scale = Vector3(2.26484, 2.26484, 2.26484)
+rotation = Vector3(0, 0.26743, 0)
+
+[node name="plant_bush" parent="Shrub17" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub18" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(46.18971, 0.13463, -25.6)
+scale = Vector3(2.69251, 2.69251, 2.69251)
+rotation = Vector3(0, 0.30223, 0)
+
+[node name="plant_bushSmall" parent="Shrub18" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub19" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(27.40074, 0.13012, -25.6)
+scale = Vector3(2.60242, 2.60242, 2.60242)
+rotation = Vector3(0, 2.73357, 0)
+
+[node name="plant_bush" parent="Shrub19" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub20" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(34.29935, 0.17626, -25.6)
+scale = Vector3(3.52525, 3.52525, 3.52525)
+rotation = Vector3(0, 0.60883, 0)
+
+[node name="plant_bush" parent="Shrub20" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub21" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(41.42161, 0.16225, -14.45)
+scale = Vector3(3.24491, 3.24491, 3.24491)
+rotation = Vector3(0, 0.71872, 0)
+
+[node name="plant_bushSmall" parent="Shrub21" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub22" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(43.14812, 0.15, -25.6)
+scale = Vector3(3.00009, 3.00009, 3.00009)
+rotation = Vector3(0, -0.87811, 0)
+
+[node name="plant_bush" parent="Shrub22" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub23" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(28.16675, 0.13804, -25.6)
+scale = Vector3(2.76076, 2.76076, 2.76076)
+rotation = Vector3(0, 0.23501, 0)
+
+[node name="plant_bush" parent="Shrub23" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub24" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(36.10844, 0.16844, -25.6)
+scale = Vector3(3.36887, 3.36887, 3.36887)
+rotation = Vector3(0, -0.54789, 0)
+
+[node name="plant_bushSmall" parent="Shrub24" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub25" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(41.91443, 0.1376, -25.6)
+scale = Vector3(2.75204, 2.75204, 2.75204)
+rotation = Vector3(0, -2.96459, 0)
+
+[node name="plant_bush" parent="Shrub25" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub26" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(24.65, 0.17597, -14.45)
+scale = Vector3(3.51946, 3.51946, 3.51946)
+rotation = Vector3(0, 2.2256, 0)
+
+[node name="plant_bush" parent="Shrub26" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub27" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(42.4813, 0.11334, 12.04444)
+scale = Vector3(2.26689, 2.26689, 2.26689)
+rotation = Vector3(0, -2.08233, 0)
+
+[node name="plant_bushSmall" parent="Shrub27" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub28" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(3.13163, 0.17205, -21.47248)
+scale = Vector3(3.44096, 3.44096, 3.44096)
+rotation = Vector3(0, 1.72801, 0)
+
+[node name="plant_bush" parent="Shrub28" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub29" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(39.86808, 0.12184, 12.25405)
+scale = Vector3(2.43683, 2.43683, 2.43683)
+rotation = Vector3(0, 2.5404, 0)
+
+[node name="plant_bush" parent="Shrub29" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub30" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(18.71116, 0.10254, 16.64413)
+scale = Vector3(2.05077, 2.05077, 2.05077)
+rotation = Vector3(0, 1.40872, 0)
+
+[node name="plant_bushSmall" parent="Shrub30" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub31" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(40.16216, 0.14207, 12.74436)
+scale = Vector3(2.84138, 2.84138, 2.84138)
+rotation = Vector3(0, -1.37245, 0)
+
+[node name="plant_bush" parent="Shrub31" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub32" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(43.88946, 0.12546, -8.4758)
+scale = Vector3(2.50911, 2.50911, 2.50911)
+rotation = Vector3(0, -2.76435, 0)
+
+[node name="plant_bush" parent="Shrub32" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub33" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(13.88304, 0.13619, 7.45828)
+scale = Vector3(2.72379, 2.72379, 2.72379)
+rotation = Vector3(0, 2.47196, 0)
+
+[node name="plant_bushSmall" parent="Shrub33" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub34" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-12.52664, 0.1582, -14.44365)
+scale = Vector3(3.16404, 3.16404, 3.16404)
+rotation = Vector3(0, -1.35241, 0)
+
+[node name="plant_bush" parent="Shrub34" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub35" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(4.38658, 0.1214, -21.5687)
+scale = Vector3(2.42793, 2.42793, 2.42793)
+rotation = Vector3(0, -2.41999, 0)
+
+[node name="plant_bush" parent="Shrub35" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub36" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-8.65217, 0.1641, -17.6464)
+scale = Vector3(3.28204, 3.28204, 3.28204)
+rotation = Vector3(0, 0.81343, 0)
+
+[node name="plant_bushSmall" parent="Shrub36" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub37" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(19.19674, 0.13389, 14.81325)
+scale = Vector3(2.67772, 2.67772, 2.67772)
+rotation = Vector3(0, -1.70329, 0)
+
+[node name="plant_bush" parent="Shrub37" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub38" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(6.43693, 0.12155, -21.25614)
+scale = Vector3(2.43105, 2.43105, 2.43105)
+rotation = Vector3(0, -0.6471, 0)
+
+[node name="plant_bush" parent="Shrub38" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub39" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-15.9823, 0.10057, -15.21191)
+scale = Vector3(2.01143, 2.01143, 2.01143)
+rotation = Vector3(0, -0.19762, 0)
+
+[node name="plant_bushSmall" parent="Shrub39" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub40" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-5.60626, 0.13784, -14.33559)
+scale = Vector3(2.75685, 2.75685, 2.75685)
+rotation = Vector3(0, -1.53816, 0)
+
+[node name="plant_bush" parent="Shrub40" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub41" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(20.02163, 0.17538, 17.84206)
+scale = Vector3(3.50754, 3.50754, 3.50754)
+rotation = Vector3(0, -2.28395, 0)
+
+[node name="plant_bush" parent="Shrub41" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub42" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-6.69818, 0.12354, -4.57476)
+scale = Vector3(2.47084, 2.47084, 2.47084)
+rotation = Vector3(0, -0.26479, 0)
+
+[node name="plant_bushSmall" parent="Shrub42" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub43" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(40.05709, 0.16874, 14.24768)
+scale = Vector3(3.37473, 3.37473, 3.37473)
+rotation = Vector3(0, -0.54705, 0)
+
+[node name="plant_bush" parent="Shrub43" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub44" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(44.04472, 0.16731, -7.04689)
+scale = Vector3(3.34619, 3.34619, 3.34619)
+rotation = Vector3(0, -0.52369, 0)
+
+[node name="plant_bush" parent="Shrub44" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub45" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(42.39311, 0.12622, -8.58471)
+scale = Vector3(2.52445, 2.52445, 2.52445)
+rotation = Vector3(0, 2.73374, 0)
+
+[node name="plant_bushSmall" parent="Shrub45" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub46" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-8.11434, 0.09388, -3.41233)
+scale = Vector3(1.87755, 1.87755, 1.87755)
+rotation = Vector3(0, -2.80487, 0)
+
+[node name="plant_bush" parent="Shrub46" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub47" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-8.55925, 0.15115, -14.18101)
+scale = Vector3(3.02294, 3.02294, 3.02294)
+rotation = Vector3(0, 2.41613, 0)
+
+[node name="plant_bush" parent="Shrub47" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub48" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(39.34866, 0.09541, 13.9398)
+scale = Vector3(1.90819, 1.90819, 1.90819)
+rotation = Vector3(0, 0.90957, 0)
+
+[node name="plant_bushSmall" parent="Shrub48" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub49" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-14.40882, 0.12557, 15.06874)
+scale = Vector3(2.51145, 2.51145, 2.51145)
+rotation = Vector3(0, -2.38435, 0)
+
+[node name="plant_bush" parent="Shrub49" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub50" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(-6.4429, 0.1463, -1.71832)
+scale = Vector3(2.92606, 2.92606, 2.92606)
+rotation = Vector3(0, -2.34817, 0)
+
+[node name="plant_bush" parent="Shrub50" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub51" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(39.15119, 0.09821, 11.16088)
+scale = Vector3(1.96419, 1.96419, 1.96419)
+rotation = Vector3(0, -0.43497, 0)
+
+[node name="plant_bushSmall" parent="Shrub51" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub52" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(42.99614, 0.12292, -9.29027)
+scale = Vector3(2.45845, 2.45845, 2.45845)
+rotation = Vector3(0, 2.8579, 0)
+
+[node name="plant_bush" parent="Shrub52" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Shrub53" parent="." instance=ExtResource("plant_bush")]
+position = Vector3(16.07582, 0.15843, 9.77577)
+scale = Vector3(3.16853, 3.16853, 3.16853)
+rotation = Vector3(0, -2.06469, 0)
+
+[node name="plant_bush" parent="Shrub53" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[editable path="RockySlope01"]
+[editable path="RockySlope02"]
+[editable path="RockySlope03"]
+[editable path="RockySlope04"]
+[editable path="RockySlope05"]
+[editable path="RockySlope06"]
+[editable path="RockySlope07"]
+[editable path="RockySlope08"]
+[editable path="RockySlope09"]
+[editable path="RockySlope10"]
+[editable path="RockySlope11"]
+[editable path="RockySlope12"]
+[editable path="RockySlope13"]
+[editable path="RockySlope14"]
+[editable path="RockySlope15"]
+[editable path="RockySlope16"]
+[editable path="RockySlope17"]
+[editable path="RockySlope18"]
+[editable path="RockySlope19"]
+[editable path="RockySlope20"]
+[editable path="RockySlope21"]
+[editable path="RockySlope22"]
+[editable path="RockySlope23"]
+[editable path="Shrub00"]
+[editable path="Shrub01"]
+[editable path="Shrub02"]
+[editable path="Shrub03"]
+[editable path="Shrub04"]
+[editable path="Shrub05"]
+[editable path="Shrub06"]
+[editable path="Shrub07"]
+[editable path="Shrub08"]
+[editable path="Shrub09"]
+[editable path="Shrub10"]
+[editable path="Shrub11"]
+[editable path="Shrub12"]
+[editable path="Shrub13"]
+[editable path="Shrub14"]
+[editable path="Shrub15"]
+[editable path="Shrub16"]
+[editable path="Shrub17"]
+[editable path="Shrub18"]
+[editable path="Shrub19"]
+[editable path="Shrub20"]
+[editable path="Shrub21"]
+[editable path="Shrub22"]
+[editable path="Shrub23"]
+[editable path="Shrub24"]
+[editable path="Shrub25"]
+[editable path="Shrub26"]
+[editable path="Shrub27"]
+[editable path="Shrub28"]
+[editable path="Shrub29"]
+[editable path="Shrub30"]
+[editable path="Shrub31"]
+[editable path="Shrub32"]
+[editable path="Shrub33"]
+[editable path="Shrub34"]
+[editable path="Shrub35"]
+[editable path="Shrub36"]
+[editable path="Shrub37"]
+[editable path="Shrub38"]
+[editable path="Shrub39"]
+[editable path="Shrub40"]
+[editable path="Shrub41"]
+[editable path="Shrub42"]
+[editable path="Shrub43"]
+[editable path="Shrub44"]
+[editable path="Shrub45"]
+[editable path="Shrub46"]
+[editable path="Shrub47"]
+[editable path="Shrub48"]
+[editable path="Shrub49"]
+[editable path="Shrub50"]
+[editable path="Shrub51"]
+[editable path="Shrub52"]
+[editable path="Shrub53"]

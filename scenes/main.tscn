@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://5kx47my37pos" path="res://scenes/levels/forest_level.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://c2l0mnm3gi18o" path="res://scenes/ui/hud.tscn" id="3_sugp2"]
 
+[ext_resource type="Script" path="res://scripts/systems/survival_run.gd" id="Run"]
+
 [node name="Main" type="Node3D" unique_id=292346383]
+script = ExtResource("Run")
 
 [node name="Player" parent="." unique_id=7369541 instance=ExtResource("1_o5qli")]
 

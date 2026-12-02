@@ -1,5 +1,11 @@
 extends DirectionalLight3D
 
+signal phase_changed(is_day: bool)
+signal night_survived(night: int)
+
+@export_range(1, 3) var first_night := 1
+var completed := false
+
 # Duracion de cada fase en segundos
 @export var DAY_DURATION = 300.0
 @export var NIGHT_DURATION = 180.0
@@ -45,6 +51,9 @@ func _ready():
 
 func _process(delta):
     # Contar el tiempo de la fase actual
+    if completed:
+        update_lighting(delta)
+        return
     phase_timer += delta
 
     # Realizar transicion de iluminacion
@@ -58,31 +67,26 @@ func _process(delta):
         change_phase()
 
 
-func change_phase():
+func global_night() -> int:
+    return first_night + maxi(current_night - 1, 0)
+
+
+func change_phase() -> void:
+    if completed:
+        return
+    phase_timer = 0.0
     if is_day:
-        # Comienza la noche
         is_day = false
         current_night += 1
-
-        print("COMIENZA LA NOCHE ", current_night)
-
         set_lighting(0.08, 10.0, 0.15, 0.2)
+        phase_changed.emit(false)
+        return
 
-    else:
-        # Comprobar si sobrevivio las dos noches
-        if current_night >= TOTAL_NIGHTS:
-            print("HAS SOBREVIVIDO LAS DOS NOCHES")
-            print("NIVEL COMPLETADO")
-
-            set_process(false)
-            return
-
-        # Comienza un nuevo dia
-        is_day = true
-
-        print("COMIENZA EL DIA ", current_night + 1)
-
-        set_lighting(1.0, -45.0, 1.0, 1.0)
+    is_day = true
+    completed = current_night >= TOTAL_NIGHTS
+    set_lighting(1.0, -45.0, 1.0, 1.0)
+    phase_changed.emit(true)
+    night_survived.emit(global_night())
 
 
 func set_lighting(energy, rotation, ambient, background):

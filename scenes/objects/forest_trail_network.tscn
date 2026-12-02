@@ -1,0 +1,2610 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tent_smallClosed.glb" id="tent_smallClosed"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/campfire_stones.glb" id="campfire_stones"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/log.glb" id="log"]
+[ext_resource type="PackedScene" path="res://assets/blasters/GLB format/crate-medium.glb" id="cratemedium"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/lampSquareFloor.glb" id="lampSquareFloor"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/log_stack.glb" id="log_stack"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tree_oak.glb" id="tree_oak"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tree_pineTallB.glb" id="tree_pineTallB"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/tree_pineDefaultA.glb" id="tree_pineDefaultA"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/plant_bushSmall.glb" id="plant_bushSmall"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/plant_bush.glb" id="plant_bush"]
+
+[sub_resource type="StandardMaterial3D" id="Trail"]
+albedo_color = Color(0.51, 0.389, 0.244, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Gravel"]
+albedo_color = Color(0.51, 0.45, 0.32, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Clearing"]
+albedo_color = Color(0.365, 0.378, 0.222, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasRed"]
+albedo_color = Color(0.55, 0.25, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGreen"]
+albedo_color = Color(0.36, 0.42, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGold"]
+albedo_color = Color(0.56, 0.46, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.22, 0.39, 0.28, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.39, 0.54, 0.29, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.34, 0.245, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Sawed"]
+albedo_color = Color(0.58, 0.43, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Bush"]
+albedo_color = Color(0.32, 0.43, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.43, 0.45, 0.43, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Box_1800_1200_2200"]
+size = Vector3(1.8, 1.2, 2.2)
+
+[sub_resource type="BoxShape3D" id="Box_1120_170_1060"]
+size = Vector3(1.12, 0.17, 1.06)
+
+[sub_resource type="BoxShape3D" id="Box_500_390_1550"]
+size = Vector3(0.5, 0.39, 1.55)
+
+[sub_resource type="BoxShape3D" id="Box_820_500_1440"]
+size = Vector3(0.82, 0.5, 1.44)
+
+[sub_resource type="BoxShape3D" id="Box_1180_1050_2090"]
+size = Vector3(1.18, 1.05, 2.09)
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_220"]
+radius = 0.25
+height = 2.2
+
+[sub_resource type="CylinderShape3D" id="Trunk_30_260"]
+radius = 0.3
+height = 2.6
+
+[sub_resource type="CylinderShape3D" id="Trunk_20_320"]
+radius = 0.2
+height = 3.2
+
+[sub_resource type="CylinderShape3D" id="Trunk_20_300"]
+radius = 0.2
+height = 3.0
+
+[sub_resource type="CylinderShape3D" id="Trunk_20_340"]
+radius = 0.2
+height = 3.4
+
+[sub_resource type="CylinderShape3D" id="Trunk_30_240"]
+radius = 0.3
+height = 2.4
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_200"]
+radius = 0.25
+height = 2.0
+
+[sub_resource type="CylinderShape3D" id="Trunk_30_280"]
+radius = 0.3
+height = 2.8
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_240"]
+radius = 0.25
+height = 2.4
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_380"]
+radius = 0.25
+height = 3.8
+
+[sub_resource type="CylinderShape3D" id="Trunk_30_300"]
+radius = 0.3
+height = 3.0
+
+[sub_resource type="CylinderShape3D" id="Trunk_20_360"]
+radius = 0.2
+height = 3.6
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_400"]
+radius = 0.25
+height = 4.0
+
+[sub_resource type="CylinderShape3D" id="Trunk_15_280"]
+radius = 0.15
+height = 2.8
+
+[sub_resource type="CylinderShape3D" id="Trunk_15_300"]
+radius = 0.15
+height = 3.0
+
+[sub_resource type="CylinderShape3D" id="Trunk_25_260"]
+radius = 0.25
+height = 2.6
+
+[node name="ForestTrailNetwork" type="Node3D"]
+
+[node name="SideTrails" type="Node3D" parent="."]
+
+[node name="TrailheadToWestCamp" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.013, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(0.000, -1.060, -4.819, -1.001, -10.827, 0.843, -11.633, 0.700, -17.620, 3.947, -18.313, 3.298, -22.798, 7.836, -24.542, 8.916, -25.543, 9.215, -30.755, 12.483, -33.569, 13.929, -34.431, 12.071, -31.645, 10.917, -26.457, 7.685, -25.458, 7.084, -24.002, 6.464, -19.387, 1.902, -18.380, 2.053, -12.367, -1.000, -11.273, -0.843, -5.181, -2.999, 0.000, -2.940)
+depth = 0.012
+material = SubResource("Trail")
+
+[node name="OldCampConnector" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.016, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(-7.009, 6.073, -9.986, 3.849, -13.610, 1.062, -12.790, -0.062, -9.014, 2.551, -6.091, 4.887)
+depth = 0.012
+material = SubResource("Trail")
+
+[node name="WesternLoop" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.014, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(-34.927, 13.250, -36.756, 6.752, -36.878, 4.854, -35.383, -1.456, -35.041, -7.055, -34.693, -13.762, -33.787, -15.501, -30.164, -21.308, -28.848, -24.331, -27.152, -23.669, -28.336, -20.292, -32.213, -14.499, -32.907, -13.538, -32.959, -6.945, -33.517, -1.144, -35.122, 5.146, -34.744, 6.248, -33.073, 12.750)
+depth = 0.012
+material = SubResource("Trail")
+
+[node name="SouthCampToLogging" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.015, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(-27.829, -24.894, -21.328, -23.725, -19.623, -23.755, -14.429, -20.230, -12.633, -18.917, -11.456, -19.017, -6.626, -16.961, -5.413, -14.799, 0.628, -11.592, 1.981, -6.775, 4.173, -5.827, 7.254, -6.089, 7.446, -4.351, 3.827, -3.873, 0.519, -5.825, -0.628, -10.408, -6.587, -13.201, -7.674, -15.539, -11.944, -17.383, -13.367, -17.083, -15.471, -18.770, -20.377, -22.245, -21.572, -21.775, -28.171, -23.106)
+depth = 0.012
+material = SubResource("Trail")
+
+[node name="LoggingToTrailhead" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.017, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(7.822, -4.612, 5.084, -2.438, 0.175, -1.308, -0.175, -2.692, 4.416, -3.962, 6.878, -5.828)
+depth = 0.012
+material = SubResource("Trail")
+
+[node name="EastBankPath" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.012, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(37.862, 0.297, 38.200, -6.114, 38.986, -6.743, 35.755, -9.881, 35.638, -11.000, 35.613, -11.670, 35.591, -15.051, 36.143, -17.019, 36.019, -17.844, 35.604, -20.036, 35.489, -20.893, 36.294, -27.040, 36.256, -33.790, 36.408, -35.697, 41.579, -38.702, 42.421, -37.298, 37.592, -34.303, 37.844, -33.810, 37.906, -26.960, 37.311, -20.707, 37.196, -20.264, 37.581, -18.156, 37.957, -16.781, 37.209, -14.849, 37.187, -11.730, 37.462, -11.000, 37.045, -10.919, 40.314, -7.557, 40.000, -5.886, 39.538, 0.403)
+depth = 0.012
+material = SubResource("Gravel")
+
+[node name="EastRidgeReturn" type="CSGPolygon3D" parent="SideTrails"]
+position = Vector3(0, 0.016, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(42.591, -38.509, 47.076, -33.328, 47.523, -26.671, 47.236, -25.779, 45.696, -20.119, 46.826, -15.081, 46.907, -8.412, 46.522, -6.786, 45.223, -1.942, 44.183, 3.423, 42.717, 3.137, 43.777, -2.258, 44.878, -7.214, 45.393, -8.488, 45.374, -14.919, 44.004, -20.181, 45.764, -26.221, 46.077, -26.629, 45.524, -32.672, 41.409, -37.491)
+depth = 0.012
+material = SubResource("Gravel")
+
+[node name="Camps" type="Node3D" parent="."]
+
+[node name="PineCamp" type="Node3D" parent="Camps"]
+position = Vector3(-34, 0, -13)
+rotation = Vector3(0, 0.27, 0)
+
+[node name="TrampledGround" type="CSGPolygon3D" parent="Camps/PineCamp"]
+position = Vector3(0, 0.005, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(2.124, -0.000, 1.797, -1.405, 0.468, -2.650, -1.064, -2.072, -2.818, -0.724, -2.629, 0.757, -1.199, 2.155, 0.384, 2.882, 1.796, 1.435)
+depth = 0.012
+material = SubResource("Clearing")
+
+[node name="Tent1" type="StaticBody3D" parent="Camps/PineCamp"]
+position = Vector3(-2.45, 0, -2.75)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/PineCamp/Tent1"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("Box_1800_1200_2200")
+
+[node name="Model" parent="Camps/PineCamp/Tent1" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.205, 0)
+scale = Vector3(3.7, 4.1, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="Camps/PineCamp/Tent1/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGreen")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Tent2" type="StaticBody3D" parent="Camps/PineCamp"]
+position = Vector3(2.3, 0, -2.35)
+rotation = Vector3(0, -0.27, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/PineCamp/Tent2"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("Box_1800_1200_2200")
+
+[node name="Model" parent="Camps/PineCamp/Tent2" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.205, 0)
+scale = Vector3(3.7, 4.1, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="Camps/PineCamp/Tent2/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGold")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="ColdFire" type="StaticBody3D" parent="Camps/PineCamp"]
+position = Vector3(0.28, 0, -2.23)
+rotation = Vector3(0, 0.27, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/PineCamp/ColdFire"]
+position = Vector3(0, 0.085, 0)
+shape = SubResource("Box_1120_170_1060")
+
+[node name="Model" parent="Camps/PineCamp/ColdFire" instance=ExtResource("campfire_stones")]
+position = Vector3(0, 0.11, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="campfire_stones" parent="Camps/PineCamp/ColdFire/Model" index="0"]
+surface_material_override/0 = SubResource("Rock")
+
+[node name="LogSeat" type="StaticBody3D" parent="Camps/PineCamp"]
+position = Vector3(2.25, 0, 0.85)
+rotation = Vector3(0, 0.62, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/PineCamp/LogSeat"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Box_500_390_1550")
+
+[node name="Model" parent="Camps/PineCamp/LogSeat" instance=ExtResource("log")]
+position = Vector3(0, 0.1125, 0)
+scale = Vector3(2.25, 2.25, 2.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Camps/PineCamp/LogSeat/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Sawed")
+
+[node name="TravelChest" type="StaticBody3D" parent="Camps/PineCamp"]
+position = Vector3(-3.15, 0, -0.12)
+rotation = Vector3(0, 0.24, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/PineCamp/TravelChest"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("Box_820_500_1440")
+
+[node name="Model" parent="Camps/PineCamp/TravelChest" instance=ExtResource("cratemedium")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="CampLamp" parent="Camps/PineCamp" instance=ExtResource("lampSquareFloor")]
+position = Vector3(0.95, 0, -2.8)
+scale = Vector3(1.4, 1.4, 1.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="LanternGlow" type="OmniLight3D" parent="Camps/PineCamp"]
+position = Vector3(0.98, 1.16, -2.87)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 0.97
+omni_range = 8.5
+
+[node name="CampMarker" type="Label3D" parent="Camps/PineCamp"]
+position = Vector3(0.25, 2.5, -1.65)
+text = "Campamento de los pinos"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="LoggersBivouac" type="Node3D" parent="Camps"]
+position = Vector3(-28, 0, 24)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="TrampledGround" type="CSGPolygon3D" parent="Camps/LoggersBivouac"]
+position = Vector3(0, 0.005, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(2.196, -0.000, 1.736, -1.736, 0.403, -2.076, -1.487, -2.439, -2.769, -0.877, -2.546, 0.939, -1.456, 2.574, 0.444, 2.583, 1.815, 1.655)
+depth = 0.012
+material = SubResource("Clearing")
+
+[node name="Tent1" type="StaticBody3D" parent="Camps/LoggersBivouac"]
+position = Vector3(0.74, 0, -3.04)
+rotation = Vector3(0, -0.13, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/LoggersBivouac/Tent1"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("Box_1800_1200_2200")
+
+[node name="Model" parent="Camps/LoggersBivouac/Tent1" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.205, 0)
+scale = Vector3(3.7, 4.1, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="Camps/LoggersBivouac/Tent1/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGold")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="ColdFire" type="StaticBody3D" parent="Camps/LoggersBivouac"]
+position = Vector3(0.28, 0, -2.23)
+rotation = Vector3(0, 0.27, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/LoggersBivouac/ColdFire"]
+position = Vector3(0, 0.085, 0)
+shape = SubResource("Box_1120_170_1060")
+
+[node name="Model" parent="Camps/LoggersBivouac/ColdFire" instance=ExtResource("campfire_stones")]
+position = Vector3(0, 0.11, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="campfire_stones" parent="Camps/LoggersBivouac/ColdFire/Model" index="0"]
+surface_material_override/0 = SubResource("Rock")
+
+[node name="LogSeat" type="StaticBody3D" parent="Camps/LoggersBivouac"]
+position = Vector3(2.25, 0, 0.85)
+rotation = Vector3(0, 0.62, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/LoggersBivouac/LogSeat"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Box_500_390_1550")
+
+[node name="Model" parent="Camps/LoggersBivouac/LogSeat" instance=ExtResource("log")]
+position = Vector3(0, 0.1125, 0)
+scale = Vector3(2.25, 2.25, 2.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Camps/LoggersBivouac/LogSeat/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Sawed")
+
+[node name="TimberStack" type="StaticBody3D" parent="Camps/LoggersBivouac"]
+position = Vector3(-2.45, 0, 0.8)
+rotation = Vector3(0, -0.41, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/LoggersBivouac/TimberStack"]
+position = Vector3(0, 0.51, 0)
+shape = SubResource("Box_1180_1050_2090")
+
+[node name="Model" parent="Camps/LoggersBivouac/TimberStack" instance=ExtResource("log_stack")]
+position = Vector3(0, 0.155, 0)
+scale = Vector3(3.1, 3.1, 3.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="log_stack" parent="Camps/LoggersBivouac/TimberStack/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Sawed")
+
+[node name="CampLamp" parent="Camps/LoggersBivouac" instance=ExtResource("lampSquareFloor")]
+position = Vector3(0.95, 0, -2.8)
+scale = Vector3(1.4, 1.4, 1.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="LanternGlow" type="OmniLight3D" parent="Camps/LoggersBivouac"]
+position = Vector3(0.98, 1.16, -2.87)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 0.97
+omni_range = 8.5
+
+[node name="CampMarker" type="Label3D" parent="Camps/LoggersBivouac"]
+position = Vector3(0.25, 2.5, -1.65)
+text = "Vivac de los leñadores"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="EastBankCamp" type="Node3D" parent="Camps"]
+position = Vector3(42, 0, 38)
+rotation = Vector3(0, 0.88, 0)
+
+[node name="TrampledGround" type="CSGPolygon3D" parent="Camps/EastBankCamp"]
+position = Vector3(0, 0.005, 0)
+rotation = Vector3(-1.5708, 0, 0)
+polygon = PackedVector2Array(2.823, -0.000, 1.899, -1.364, 0.471, -2.241, -1.405, -1.965, -2.533, -0.924, -2.441, 0.866, -1.107, 1.855, 0.451, 2.469, 2.296, 1.761)
+depth = 0.012
+material = SubResource("Clearing")
+
+[node name="Tent1" type="StaticBody3D" parent="Camps/EastBankCamp"]
+position = Vector3(-2.45, 0, -2.75)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/EastBankCamp/Tent1"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("Box_1800_1200_2200")
+
+[node name="Model" parent="Camps/EastBankCamp/Tent1" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.205, 0)
+scale = Vector3(3.7, 4.1, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="Camps/EastBankCamp/Tent1/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGreen")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Tent2" type="StaticBody3D" parent="Camps/EastBankCamp"]
+position = Vector3(2.3, 0, -2.35)
+rotation = Vector3(0, -0.27, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/EastBankCamp/Tent2"]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("Box_1800_1200_2200")
+
+[node name="Model" parent="Camps/EastBankCamp/Tent2" instance=ExtResource("tent_smallClosed")]
+position = Vector3(0, 0.205, 0)
+scale = Vector3(3.7, 4.1, 3.7)
+rotation = Vector3(0, 0, 0)
+
+[node name="tent_smallClosed" parent="Camps/EastBankCamp/Tent2/Model" index="0"]
+surface_material_override/0 = SubResource("CanvasGold")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="ColdFire" type="StaticBody3D" parent="Camps/EastBankCamp"]
+position = Vector3(1.62, 0, -2.23)
+rotation = Vector3(0, 0.27, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/EastBankCamp/ColdFire"]
+position = Vector3(0, 0.085, 0)
+shape = SubResource("Box_1120_170_1060")
+
+[node name="Model" parent="Camps/EastBankCamp/ColdFire" instance=ExtResource("campfire_stones")]
+position = Vector3(0, 0.11, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="campfire_stones" parent="Camps/EastBankCamp/ColdFire/Model" index="0"]
+surface_material_override/0 = SubResource("Rock")
+
+[node name="LogSeat" type="StaticBody3D" parent="Camps/EastBankCamp"]
+position = Vector3(2.25, 0, 0.85)
+rotation = Vector3(0, 0.62, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/EastBankCamp/LogSeat"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Box_500_390_1550")
+
+[node name="Model" parent="Camps/EastBankCamp/LogSeat" instance=ExtResource("log")]
+position = Vector3(0, 0.1125, 0)
+scale = Vector3(2.25, 2.25, 2.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="log" parent="Camps/EastBankCamp/LogSeat/Model" index="0"]
+surface_material_override/0 = SubResource("Timber")
+surface_material_override/1 = SubResource("Sawed")
+
+[node name="TravelChest" type="StaticBody3D" parent="Camps/EastBankCamp"]
+position = Vector3(-3.15, 0, -0.12)
+rotation = Vector3(0, 0.24, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Camps/EastBankCamp/TravelChest"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("Box_820_500_1440")
+
+[node name="Model" parent="Camps/EastBankCamp/TravelChest" instance=ExtResource("cratemedium")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.45, 1.45, 1.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="CampLamp" parent="Camps/EastBankCamp" instance=ExtResource("lampSquareFloor")]
+position = Vector3(0.95, 0, -2.8)
+scale = Vector3(1.4, 1.4, 1.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="LanternGlow" type="OmniLight3D" parent="Camps/EastBankCamp"]
+position = Vector3(0.98, 1.16, -2.87)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 0.97
+omni_range = 8.5
+
+[node name="CampMarker" type="Label3D" parent="Camps/EastBankCamp"]
+position = Vector3(0.25, 2.5, -1.65)
+text = "Campamento de la ribera"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="NewGroves" type="Node3D" parent="."]
+
+[node name="Northwest" type="Node3D" parent="NewGroves"]
+
+[node name="Oak01" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-33.72705, 0, -29.81498)
+
+[node name="Model" parent="NewGroves/Northwest/Oak01" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.19883, 0)
+scale = Vector3(3.97669, 3.97669, 3.97669)
+rotation = Vector3(0, -0.88081, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak01/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak01"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak02" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-44.4342, 0, -32.47307)
+
+[node name="Model" parent="NewGroves/Northwest/Oak02" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.24273, 0)
+scale = Vector3(4.85453, 4.85453, 4.85453)
+rotation = Vector3(0, 0.41992, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak02/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak02"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="TallPine03" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-26.33693, 0, -42.00722)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine03" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.21363, 0)
+scale = Vector3(4.2725, 4.2725, 4.2725)
+rotation = Vector3(0, -1.87682, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine03/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine03"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="TallPine04" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-26.95379, 0, -34.30951)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine04" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19374, 0)
+scale = Vector3(3.87483, 3.87483, 3.87483)
+rotation = Vector3(0, 0.76799, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine04"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="TallPine05" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-27.72978, 0, -38.67935)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine05" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.21537, 0)
+scale = Vector3(4.30736, 4.30736, 4.30736)
+rotation = Vector3(0, -2.79361, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine05/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine05"]
+position = Vector3(0, 1.7, 0)
+shape = SubResource("Trunk_20_340")
+
+[node name="Oak06" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-32.72604, 0, -26.03601)
+
+[node name="Model" parent="NewGroves/Northwest/Oak06" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20022, 0)
+scale = Vector3(4.00435, 4.00435, 4.00435)
+rotation = Vector3(0, 0.73031, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak06/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak06"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak07" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-29.67445, 0, -24.32446)
+
+[node name="Model" parent="NewGroves/Northwest/Oak07" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.19953, 0)
+scale = Vector3(3.99055, 3.99055, 3.99055)
+rotation = Vector3(0, -0.69402, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak07/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak07"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine08" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-30.3444, 0, -39.28081)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine08" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.20176, 0)
+scale = Vector3(4.03521, 4.03521, 4.03521)
+rotation = Vector3(0, -2.52915, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine08/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine08"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="Oak09" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-36.15874, 0, -22.73778)
+
+[node name="Model" parent="NewGroves/Northwest/Oak09" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.23253, 0)
+scale = Vector3(4.65057, 4.65057, 4.65057)
+rotation = Vector3(0, -2.30433, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak09/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak09"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="Oak10" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-40.06896, 0, -23.98852)
+
+[node name="Model" parent="NewGroves/Northwest/Oak10" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.22056, 0)
+scale = Vector3(4.41113, 4.41113, 4.41113)
+rotation = Vector3(0, -0.06793, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak10/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak10"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="Oak11" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-37.18849, 0, -29.86019)
+
+[node name="Model" parent="NewGroves/Northwest/Oak11" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.19162, 0)
+scale = Vector3(3.83232, 3.83232, 3.83232)
+rotation = Vector3(0, -0.0933, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak11/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak11"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine12" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-42.90606, 0, -34.74317)
+
+[node name="Model" parent="NewGroves/Northwest/Pine12" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.24667, 0)
+scale = Vector3(4.93341, 4.93341, 4.93341)
+rotation = Vector3(0, -1.53701, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Northwest/Pine12/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Pine12"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="TallPine13" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-34.06787, 0, -37.73405)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine13" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.21344, 0)
+scale = Vector3(4.26889, 4.26889, 4.26889)
+rotation = Vector3(0, 2.80467, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine13/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine13"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="Pine14" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-25.59668, 0, -21.54537)
+
+[node name="Model" parent="NewGroves/Northwest/Pine14" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19278, 0)
+scale = Vector3(3.8556, 3.8556, 3.8556)
+rotation = Vector3(0, -2.29551, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Northwest/Pine14/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Pine14"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine15" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-33.45857, 0, -18.94559)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine15" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19479, 0)
+scale = Vector3(3.89573, 3.89573, 3.89573)
+rotation = Vector3(0, 2.74588, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine15/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine15"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="Oak16" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-30.85894, 0, -28.12859)
+
+[node name="Model" parent="NewGroves/Northwest/Oak16" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.25635, 0)
+scale = Vector3(5.12705, 5.12705, 5.12705)
+rotation = Vector3(0, 2.21804, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak16/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak16"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="Oak17" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-30.04305, 0, -30.96166)
+
+[node name="Model" parent="NewGroves/Northwest/Oak17" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20128, 0)
+scale = Vector3(4.02567, 4.02567, 4.02567)
+rotation = Vector3(0, 1.26825, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak17/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak17"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak18" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-41.61392, 0, -32.31855)
+
+[node name="Model" parent="NewGroves/Northwest/Oak18" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.18983, 0)
+scale = Vector3(3.79654, 3.79654, 3.79654)
+rotation = Vector3(0, -2.02849, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak18/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak18"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine19" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-39.59553, 0, -37.14387)
+
+[node name="Model" parent="NewGroves/Northwest/Pine19" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.2, 0)
+scale = Vector3(3.99992, 3.99992, 3.99992)
+rotation = Vector3(0, 2.66825, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Northwest/Pine19/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Pine19"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine20" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-42.1533, 0, -21.38549)
+
+[node name="Model" parent="NewGroves/Northwest/Pine20" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20793, 0)
+scale = Vector3(4.15867, 4.15867, 4.15867)
+rotation = Vector3(0, 1.03959, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Northwest/Pine20/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Pine20"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="TallPine21" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-39.18882, 0, -17.83357)
+
+[node name="Model" parent="NewGroves/Northwest/TallPine21" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.24633, 0)
+scale = Vector3(4.92669, 4.92669, 4.92669)
+rotation = Vector3(0, 2.79183, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Northwest/TallPine21/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/TallPine21"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Trunk_25_380")
+
+[node name="Oak22" type="StaticBody3D" parent="NewGroves/Northwest"]
+position = Vector3(-40.78192, 0, -26.58533)
+
+[node name="Model" parent="NewGroves/Northwest/Oak22" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.23975, 0)
+scale = Vector3(4.79509, 4.79509, 4.79509)
+rotation = Vector3(0, -2.76779, 0)
+
+[node name="tree_oak" parent="NewGroves/Northwest/Oak22/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Northwest/Oak22"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="WestSlope" type="Node3D" parent="NewGroves"]
+
+[node name="TallPine01" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-38.4883, 0, -0.2241)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine01" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.2509, 0)
+scale = Vector3(5.01799, 5.01799, 5.01799)
+rotation = Vector3(0, 0.56332, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine01/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine01"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Trunk_25_380")
+
+[node name="TallPine02" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-38.94439, 0, 12.64564)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine02" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.20866, 0)
+scale = Vector3(4.17327, 4.17327, 4.17327)
+rotation = Vector3(0, -2.53292, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine02/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine02"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="Pine03" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-39.73187, 0, -3.13926)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine03" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.21111, 0)
+scale = Vector3(4.22222, 4.22222, 4.22222)
+rotation = Vector3(0, -0.44213, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine03/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine03"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Pine04" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-34.5891, 0, 16.64708)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine04" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20499, 0)
+scale = Vector3(4.09986, 4.09986, 4.09986)
+rotation = Vector3(0, 0.71637, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine04"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="TallPine05" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-43.00606, 0, 6.66795)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine05" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.20475, 0)
+scale = Vector3(4.09497, 4.09497, 4.09497)
+rotation = Vector3(0, -3.1122, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine05/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine05"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="TallPine06" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-40.95625, 0, 4.24993)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine06" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19048, 0)
+scale = Vector3(3.80954, 3.80954, 3.80954)
+rotation = Vector3(0, 2.18817, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine06/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine06"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="TallPine07" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-42.36002, 0, -7.17329)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine07" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.22566, 0)
+scale = Vector3(4.51318, 4.51318, 4.51318)
+rotation = Vector3(0, -2.14989, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine07/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine07"]
+position = Vector3(0, 1.7, 0)
+shape = SubResource("Trunk_20_340")
+
+[node name="TallPine08" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-42.23399, 0, 13.13902)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine08" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.20232, 0)
+scale = Vector3(4.04641, 4.04641, 4.04641)
+rotation = Vector3(0, 3.06857, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine08/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine08"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="Oak09" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-30.80956, 0, 0.76447)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak09" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.2241, 0)
+scale = Vector3(4.48205, 4.48205, 4.48205)
+rotation = Vector3(0, 2.16149, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak09/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak09"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="Oak10" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-41.98026, 0, 19.95434)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak10" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.21453, 0)
+scale = Vector3(4.29063, 4.29063, 4.29063)
+rotation = Vector3(0, 0.66633, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak10/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak10"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine11" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-30.50115, 0, 5.97126)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine11" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19076, 0)
+scale = Vector3(3.81528, 3.81528, 3.81528)
+rotation = Vector3(0, 2.48332, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine11/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine11"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak12" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-38.18456, 0, 3.17229)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak12" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20684, 0)
+scale = Vector3(4.13676, 4.13676, 4.13676)
+rotation = Vector3(0, -2.69399, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak12/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak12"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak13" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-33.29173, 0, -3.74343)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak13" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.18846, 0)
+scale = Vector3(3.76912, 3.76912, 3.76912)
+rotation = Vector3(0, 0.01279, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak13/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak13"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine14" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-37.79819, 0, 8.92678)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine14" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.25637, 0)
+scale = Vector3(5.12742, 5.12742, 5.12742)
+rotation = Vector3(0, -2.29395, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine14/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine14"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_30_300")
+
+[node name="Oak15" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-37.17273, 0, 20.81609)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak15" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.24079, 0)
+scale = Vector3(4.81589, 4.81589, 4.81589)
+rotation = Vector3(0, -2.66253, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak15/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak15"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="Oak16" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-39.0462, 0, -20.45833)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak16" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.23291, 0)
+scale = Vector3(4.65819, 4.65819, 4.65819)
+rotation = Vector3(0, 0.84278, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak16/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak16"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="TallPine17" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-38.18218, 0, 6.00229)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine17" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.235, 0)
+scale = Vector3(4.69997, 4.69997, 4.69997)
+rotation = Vector3(0, -2.85878, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine17/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine17"]
+position = Vector3(0, 1.8, 0)
+shape = SubResource("Trunk_20_360")
+
+[node name="TallPine18" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-43.25896, 0, 17.14497)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine18" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.25345, 0)
+scale = Vector3(5.06899, 5.06899, 5.06899)
+rotation = Vector3(0, 2.09259, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine18/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine18"]
+position = Vector3(0, 2, 0)
+shape = SubResource("Trunk_25_400")
+
+[node name="Pine19" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-46.1305, 0, 0.25669)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine19" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.18754, 0)
+scale = Vector3(3.75082, 3.75082, 3.75082)
+rotation = Vector3(0, -1.56645, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine19/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine19"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine20" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-35.72782, 0, 23.8706)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine20" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.2466, 0)
+scale = Vector3(4.93208, 4.93208, 4.93208)
+rotation = Vector3(0, 0.25551, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine20/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine20"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="Oak21" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-43.0363, 0, -11.61793)
+
+[node name="Model" parent="NewGroves/WestSlope/Oak21" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20634, 0)
+scale = Vector3(4.12679, 4.12679, 4.12679)
+rotation = Vector3(0, -2.55255, 0)
+
+[node name="tree_oak" parent="NewGroves/WestSlope/Oak21/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Oak21"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine22" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-39.33134, 0, -14.46577)
+
+[node name="Model" parent="NewGroves/WestSlope/Pine22" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.22524, 0)
+scale = Vector3(4.50478, 4.50478, 4.50478)
+rotation = Vector3(0, -0.9926, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/WestSlope/Pine22/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/Pine22"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="TallPine23" type="StaticBody3D" parent="NewGroves/WestSlope"]
+position = Vector3(-39.49706, 0, 18.68065)
+
+[node name="Model" parent="NewGroves/WestSlope/TallPine23" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.23282, 0)
+scale = Vector3(4.65635, 4.65635, 4.65635)
+rotation = Vector3(0, 1.74198, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/WestSlope/TallPine23/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/WestSlope/TallPine23"]
+position = Vector3(0, 1.8, 0)
+shape = SubResource("Trunk_20_360")
+
+[node name="Southwest" type="Node3D" parent="NewGroves"]
+
+[node name="TallPine01" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-28.32519, 0, 32.52222)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine01" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.25255, 0)
+scale = Vector3(5.05106, 5.05106, 5.05106)
+rotation = Vector3(0, 3.05048, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine01/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine01"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Trunk_25_380")
+
+[node name="Pine02" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-27.39982, 0, 40.74397)
+
+[node name="Model" parent="NewGroves/Southwest/Pine02" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20785, 0)
+scale = Vector3(4.15704, 4.15704, 4.15704)
+rotation = Vector3(0, -2.63176, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine02/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine02"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Oak03" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-44.04837, 0, 34.51489)
+
+[node name="Model" parent="NewGroves/Southwest/Oak03" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.19528, 0)
+scale = Vector3(3.90554, 3.90554, 3.90554)
+rotation = Vector3(0, 0.17288, 0)
+
+[node name="tree_oak" parent="NewGroves/Southwest/Oak03/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Oak03"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine04" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-33.43158, 0, 30.17632)
+
+[node name="Model" parent="NewGroves/Southwest/Pine04" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19526, 0)
+scale = Vector3(3.90515, 3.90515, 3.90515)
+rotation = Vector3(0, -0.3517, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine04"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine05" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-37.87836, 0, 42.56662)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine05" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19029, 0)
+scale = Vector3(3.80589, 3.80589, 3.80589)
+rotation = Vector3(0, 1.73861, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine05/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine05"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="TallPine06" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-30.04451, 0, 35.72058)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine06" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.18469, 0)
+scale = Vector3(3.69379, 3.69379, 3.69379)
+rotation = Vector3(0, 2.30624, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine06/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine06"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_15_280")
+
+[node name="Oak07" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-35.91683, 0, 38.31759)
+
+[node name="Model" parent="NewGroves/Southwest/Oak07" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.18791, 0)
+scale = Vector3(3.75826, 3.75826, 3.75826)
+rotation = Vector3(0, 2.87039, 0)
+
+[node name="tree_oak" parent="NewGroves/Southwest/Oak07/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Oak07"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine08" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-23.36908, 0, 28.16335)
+
+[node name="Model" parent="NewGroves/Southwest/Pine08" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20912, 0)
+scale = Vector3(4.18231, 4.18231, 4.18231)
+rotation = Vector3(0, -1.58885, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine08/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine08"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Pine09" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-36.99937, 0, 17.91943)
+
+[node name="Model" parent="NewGroves/Southwest/Pine09" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.21008, 0)
+scale = Vector3(4.20152, 4.20152, 4.20152)
+rotation = Vector3(0, 0.46338, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine09/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine09"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="TallPine10" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-37.59173, 0, 29.36151)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine10" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.22384, 0)
+scale = Vector3(4.47681, 4.47681, 4.47681)
+rotation = Vector3(0, -2.04187, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine10/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine10"]
+position = Vector3(0, 1.7, 0)
+shape = SubResource("Trunk_20_340")
+
+[node name="Oak11" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-41.27325, 0, 31.70007)
+
+[node name="Model" parent="NewGroves/Southwest/Oak11" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.22573, 0)
+scale = Vector3(4.51467, 4.51467, 4.51467)
+rotation = Vector3(0, 2.42947, 0)
+
+[node name="tree_oak" parent="NewGroves/Southwest/Oak11/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Oak11"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="TallPine12" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-40.74891, 0, 36.92435)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine12" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.23159, 0)
+scale = Vector3(4.63176, 4.63176, 4.63176)
+rotation = Vector3(0, 2.79115, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine12/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine12"]
+position = Vector3(0, 1.8, 0)
+shape = SubResource("Trunk_20_360")
+
+[node name="Pine13" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-42.62119, 0, 28.40573)
+
+[node name="Model" parent="NewGroves/Southwest/Pine13" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19242, 0)
+scale = Vector3(3.84834, 3.84834, 3.84834)
+rotation = Vector3(0, -2.44932, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine13/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine13"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak14" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-34.0969, 0, 41.86092)
+
+[node name="Model" parent="NewGroves/Southwest/Oak14" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.25667, 0)
+scale = Vector3(5.13339, 5.13339, 5.13339)
+rotation = Vector3(0, 0.46683, 0)
+
+[node name="tree_oak" parent="NewGroves/Southwest/Oak14/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Oak14"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="TallPine15" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-35.56101, 0, 34.67119)
+
+[node name="Model" parent="NewGroves/Southwest/TallPine15" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19015, 0)
+scale = Vector3(3.803, 3.803, 3.803)
+rotation = Vector3(0, -2.26467, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/Southwest/TallPine15/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/TallPine15"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_15_300")
+
+[node name="Pine16" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-33.50243, 0, 26.41848)
+
+[node name="Model" parent="NewGroves/Southwest/Pine16" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19974, 0)
+scale = Vector3(3.99482, 3.99482, 3.99482)
+rotation = Vector3(0, 2.29409, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine16/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine16"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine17" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-31.44131, 0, 32.79974)
+
+[node name="Model" parent="NewGroves/Southwest/Pine17" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20107, 0)
+scale = Vector3(4.02131, 4.02131, 4.02131)
+rotation = Vector3(0, 1.51363, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine17/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine17"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak18" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-39.56992, 0, 34.57975)
+
+[node name="Model" parent="NewGroves/Southwest/Oak18" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20567, 0)
+scale = Vector3(4.1133, 4.1133, 4.1133)
+rotation = Vector3(0, -2.55636, 0)
+
+[node name="tree_oak" parent="NewGroves/Southwest/Oak18/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Oak18"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine19" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-38.95974, 0, 25.17232)
+
+[node name="Model" parent="NewGroves/Southwest/Pine19" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.22303, 0)
+scale = Vector3(4.46068, 4.46068, 4.46068)
+rotation = Vector3(0, 0.52803, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine19/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine19"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="Pine20" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-29.09811, 0, 38.36773)
+
+[node name="Model" parent="NewGroves/Southwest/Pine20" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.18439, 0)
+scale = Vector3(3.68783, 3.68783, 3.68783)
+rotation = Vector3(0, -1.83505, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine20/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine20"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine21" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-22.91391, 0, 33.11572)
+
+[node name="Model" parent="NewGroves/Southwest/Pine21" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.2298, 0)
+scale = Vector3(4.59594, 4.59594, 4.59594)
+rotation = Vector3(0, 2.77958, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine21/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine21"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="Pine22" type="StaticBody3D" parent="NewGroves/Southwest"]
+position = Vector3(-21.07752, 0, 29.98736)
+
+[node name="Model" parent="NewGroves/Southwest/Pine22" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.24809, 0)
+scale = Vector3(4.96179, 4.96179, 4.96179)
+rotation = Vector3(0, -0.26375, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/Southwest/Pine22/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/Southwest/Pine22"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="SouthPines" type="Node3D" parent="NewGroves"]
+
+[node name="Oak01" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-3.57441, 0, 35.33031)
+
+[node name="Model" parent="NewGroves/SouthPines/Oak01" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20627, 0)
+scale = Vector3(4.12545, 4.12545, 4.12545)
+rotation = Vector3(0, -1.18641, 0)
+
+[node name="tree_oak" parent="NewGroves/SouthPines/Oak01/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Oak01"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine02" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-19.03739, 0, 33.73625)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine02" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.2083, 0)
+scale = Vector3(4.16594, 4.16594, 4.16594)
+rotation = Vector3(0, -0.60324, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine02/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine02"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="TallPine03" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-7.72882, 0, 31.29723)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine03" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.2113, 0)
+scale = Vector3(4.22598, 4.22598, 4.22598)
+rotation = Vector3(0, 0.14723, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine03/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine03"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="TallPine04" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-11.23528, 0, 40.01655)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine04" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.20587, 0)
+scale = Vector3(4.11747, 4.11747, 4.11747)
+rotation = Vector3(0, -1.6851, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine04"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Trunk_20_320")
+
+[node name="Pine05" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-9.73063, 0, 28.66041)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine05" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.18594, 0)
+scale = Vector3(3.71887, 3.71887, 3.71887)
+rotation = Vector3(0, 1.06695, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine05/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine05"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine06" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-11.45577, 0, 26.63372)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine06" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.21457, 0)
+scale = Vector3(4.29142, 4.29142, 4.29142)
+rotation = Vector3(0, -1.23414, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine06/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine06"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="TallPine07" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-1.80561, 0, 30.82711)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine07" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.22105, 0)
+scale = Vector3(4.42097, 4.42097, 4.42097)
+rotation = Vector3(0, 1.74384, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine07/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine07"]
+position = Vector3(0, 1.7, 0)
+shape = SubResource("Trunk_20_340")
+
+[node name="Pine08" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-18.10846, 0, 27.6734)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine08" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19271, 0)
+scale = Vector3(3.85417, 3.85417, 3.85417)
+rotation = Vector3(0, 3.07702, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine08/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine08"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak09" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-6.25764, 0, 38.25295)
+
+[node name="Model" parent="NewGroves/SouthPines/Oak09" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.21284, 0)
+scale = Vector3(4.25688, 4.25688, 4.25688)
+rotation = Vector3(0, -1.88528, 0)
+
+[node name="tree_oak" parent="NewGroves/SouthPines/Oak09/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Oak09"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine10" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(0.3873, 0, 26.73554)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine10" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.23299, 0)
+scale = Vector3(4.65986, 4.65986, 4.65986)
+rotation = Vector3(0, 2.41327, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine10/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine10"]
+position = Vector3(0, 1.8, 0)
+shape = SubResource("Trunk_20_360")
+
+[node name="TallPine11" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-6.37443, 0, 33.71147)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine11" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.18442, 0)
+scale = Vector3(3.68843, 3.68843, 3.68843)
+rotation = Vector3(0, 2.01965, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine11/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine11"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_15_280")
+
+[node name="Oak12" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-7.64493, 0, 19.93292)
+
+[node name="Model" parent="NewGroves/SouthPines/Oak12" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20025, 0)
+scale = Vector3(4.00497, 4.00497, 4.00497)
+rotation = Vector3(0, 2.40812, 0)
+
+[node name="tree_oak" parent="NewGroves/SouthPines/Oak12/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Oak12"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak13" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-20.86514, 0, 25.153)
+
+[node name="Model" parent="NewGroves/SouthPines/Oak13" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.21851, 0)
+scale = Vector3(4.37011, 4.37011, 4.37011)
+rotation = Vector3(0, 2.47218, 0)
+
+[node name="tree_oak" parent="NewGroves/SouthPines/Oak13/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Oak13"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="TallPine14" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-4.91425, 0, 29.78825)
+
+[node name="Model" parent="NewGroves/SouthPines/TallPine14" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19997, 0)
+scale = Vector3(3.99935, 3.99935, 3.99935)
+rotation = Vector3(0, 1.95186, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/SouthPines/TallPine14/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/TallPine14"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="Pine15" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-2.48984, 0, 23.61982)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine15" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.24176, 0)
+scale = Vector3(4.83521, 4.83521, 4.83521)
+rotation = Vector3(0, 1.53361, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine15/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine15"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="Pine16" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-7.7281, 0, 25.84932)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine16" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.23785, 0)
+scale = Vector3(4.7571, 4.7571, 4.7571)
+rotation = Vector3(0, 1.11557, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine16/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine16"]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("Trunk_30_280")
+
+[node name="Pine17" type="StaticBody3D" parent="NewGroves/SouthPines"]
+position = Vector3(-15.28175, 0, 32.93451)
+
+[node name="Model" parent="NewGroves/SouthPines/Pine17" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20192, 0)
+scale = Vector3(4.03835, 4.03835, 4.03835)
+rotation = Vector3(0, -1.9771, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/SouthPines/Pine17/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/SouthPines/Pine17"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="NorthSlope" type="Node3D" parent="NewGroves"]
+
+[node name="Oak01" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-3.71428, 0, -39.42947)
+
+[node name="Model" parent="NewGroves/NorthSlope/Oak01" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.20242, 0)
+scale = Vector3(4.04833, 4.04833, 4.04833)
+rotation = Vector3(0, 0.38376, 0)
+
+[node name="tree_oak" parent="NewGroves/NorthSlope/Oak01/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Oak01"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine02" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(1.41877, 0, -31.78035)
+
+[node name="Model" parent="NewGroves/NorthSlope/Pine02" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.20923, 0)
+scale = Vector3(4.18467, 4.18467, 4.18467)
+rotation = Vector3(0, 0.55714, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/NorthSlope/Pine02/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Pine02"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Oak03" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-4.56218, 0, -25.1098)
+
+[node name="Model" parent="NewGroves/NorthSlope/Oak03" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.18489, 0)
+scale = Vector3(3.69776, 3.69776, 3.69776)
+rotation = Vector3(0, -0.66201, 0)
+
+[node name="tree_oak" parent="NewGroves/NorthSlope/Oak03/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Oak03"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Pine04" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(0.00155, 0, -35.18575)
+
+[node name="Model" parent="NewGroves/NorthSlope/Pine04" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.21121, 0)
+scale = Vector3(4.22414, 4.22414, 4.22414)
+rotation = Vector3(0, 2.78196, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/NorthSlope/Pine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Pine04"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Pine05" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-1.38299, 0, -25.15466)
+
+[node name="Model" parent="NewGroves/NorthSlope/Pine05" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.19381, 0)
+scale = Vector3(3.87628, 3.87628, 3.87628)
+rotation = Vector3(0, -0.74116, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/NorthSlope/Pine05/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Pine05"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="TallPine06" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(3.95761, 0, -38.71684)
+
+[node name="Model" parent="NewGroves/NorthSlope/TallPine06" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.19159, 0)
+scale = Vector3(3.83183, 3.83183, 3.83183)
+rotation = Vector3(0, 1.73137, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/NorthSlope/TallPine06/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/TallPine06"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_20_300")
+
+[node name="TallPine07" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-4.84682, 0, -34.3361)
+
+[node name="Model" parent="NewGroves/NorthSlope/TallPine07" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.18873, 0)
+scale = Vector3(3.7746, 3.7746, 3.7746)
+rotation = Vector3(0, 0.3968, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/NorthSlope/TallPine07/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/TallPine07"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("Trunk_15_300")
+
+[node name="TallPine08" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-11.79495, 0, -38.89937)
+
+[node name="Model" parent="NewGroves/NorthSlope/TallPine08" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.22873, 0)
+scale = Vector3(4.57468, 4.57468, 4.57468)
+rotation = Vector3(0, -0.90044, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/NorthSlope/TallPine08/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/TallPine08"]
+position = Vector3(0, 1.8, 0)
+shape = SubResource("Trunk_20_360")
+
+[node name="Pine09" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(6.0669, 0, -36.41492)
+
+[node name="Model" parent="NewGroves/NorthSlope/Pine09" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.18381, 0)
+scale = Vector3(3.67625, 3.67625, 3.67625)
+rotation = Vector3(0, -2.95193, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/NorthSlope/Pine09/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Pine09"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Trunk_25_200")
+
+[node name="Oak10" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-4.0669, 0, -29.08902)
+
+[node name="Model" parent="NewGroves/NorthSlope/Oak10" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.22087, 0)
+scale = Vector3(4.41746, 4.41746, 4.41746)
+rotation = Vector3(0, -2.42664, 0)
+
+[node name="tree_oak" parent="NewGroves/NorthSlope/Oak10/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Oak10"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="Oak11" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-6.39622, 0, -36.73033)
+
+[node name="Model" parent="NewGroves/NorthSlope/Oak11" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.21649, 0)
+scale = Vector3(4.32975, 4.32975, 4.32975)
+rotation = Vector3(0, -0.59552, 0)
+
+[node name="tree_oak" parent="NewGroves/NorthSlope/Oak11/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Oak11"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Oak12" type="StaticBody3D" parent="NewGroves/NorthSlope"]
+position = Vector3(-7.30455, 0, -30.56995)
+
+[node name="Model" parent="NewGroves/NorthSlope/Oak12" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.23366, 0)
+scale = Vector3(4.67329, 4.67329, 4.67329)
+rotation = Vector3(0, -0.76547, 0)
+
+[node name="tree_oak" parent="NewGroves/NorthSlope/Oak12/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/NorthSlope/Oak12"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="EastRidge" type="Node3D" parent="NewGroves"]
+
+[node name="Oak01" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(41.74354, 0, 44.30042)
+
+[node name="Model" parent="NewGroves/EastRidge/Oak01" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.21339, 0)
+scale = Vector3(4.26774, 4.26774, 4.26774)
+rotation = Vector3(0, -2.31025, 0)
+
+[node name="tree_oak" parent="NewGroves/EastRidge/Oak01/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Oak01"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Trunk_25_220")
+
+[node name="Pine02" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(42.17595, 0, 32.21901)
+
+[node name="Model" parent="NewGroves/EastRidge/Pine02" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.21169, 0)
+scale = Vector3(4.23377, 4.23377, 4.23377)
+rotation = Vector3(0, 1.95567, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/EastRidge/Pine02/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Pine02"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_25_240")
+
+[node name="Oak03" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(46.64576, 0, 45.48723)
+
+[node name="Model" parent="NewGroves/EastRidge/Oak03" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.25346, 0)
+scale = Vector3(5.06919, 5.06919, 5.06919)
+rotation = Vector3(0, 0.25275, 0)
+
+[node name="tree_oak" parent="NewGroves/EastRidge/Oak03/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Oak03"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="TallPine04" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(42.28422, 0, 27.14736)
+
+[node name="Model" parent="NewGroves/EastRidge/TallPine04" instance=ExtResource("tree_pineTallB")]
+position = Vector3(0, 0.25022, 0)
+scale = Vector3(5.00436, 5.00436, 5.00436)
+rotation = Vector3(0, -0.67989, 0)
+
+[node name="tree_pineTallB" parent="NewGroves/EastRidge/TallPine04/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/TallPine04"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Trunk_25_380")
+
+[node name="Oak05" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(45.92051, 0, 42.50536)
+
+[node name="Model" parent="NewGroves/EastRidge/Oak05" instance=ExtResource("tree_oak")]
+position = Vector3(0, 0.2273, 0)
+scale = Vector3(4.54591, 4.54591, 4.54591)
+rotation = Vector3(0, 3.03712, 0)
+
+[node name="tree_oak" parent="NewGroves/EastRidge/Oak05/Model" index="0"]
+surface_material_override/0 = SubResource("Oak")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Oak05"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Trunk_30_240")
+
+[node name="Pine06" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(39.57575, 0, 32.89253)
+
+[node name="Model" parent="NewGroves/EastRidge/Pine06" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.22282, 0)
+scale = Vector3(4.45649, 4.45649, 4.45649)
+rotation = Vector3(0, -0.4275, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/EastRidge/Pine06/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Pine06"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_30_260")
+
+[node name="Pine07" type="StaticBody3D" parent="NewGroves/EastRidge"]
+position = Vector3(43.51929, 0, 23.59592)
+
+[node name="Model" parent="NewGroves/EastRidge/Pine07" instance=ExtResource("tree_pineDefaultA")]
+position = Vector3(0, 0.22077, 0)
+scale = Vector3(4.41531, 4.41531, 4.41531)
+rotation = Vector3(0, -2.72551, 0)
+
+[node name="tree_pineDefaultA" parent="NewGroves/EastRidge/Pine07/Model" index="0"]
+surface_material_override/0 = SubResource("Pine")
+surface_material_override/1 = SubResource("Timber")
+
+[node name="Trunk" type="CollisionShape3D" parent="NewGroves/EastRidge/Pine07"]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("Trunk_25_260")
+
+[node name="Understory" type="Node3D" parent="."]
+
+[node name="Bush01" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-33.0541, 0.08261, -30.47096)
+scale = Vector3(1.65216, 1.65216, 1.65216)
+rotation = Vector3(0, 2.13252, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush01" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush02" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-26.36348, 0.12787, -34.67244)
+scale = Vector3(2.55734, 2.55734, 2.55734)
+rotation = Vector3(0, 2.34799, 0)
+
+[node name="plant_bush" parent="Understory/Bush02" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush03" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-28.66266, 0.11114, -24.97222)
+scale = Vector3(2.22278, 2.22278, 2.22278)
+rotation = Vector3(0, -1.61624, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush03" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush04" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-39.4469, 0.09507, -24.37704)
+scale = Vector3(1.90138, 1.90138, 1.90138)
+rotation = Vector3(0, 1.15601, 0)
+
+[node name="plant_bush" parent="Understory/Bush04" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush05" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-33.4318, 0.10108, -37.0382)
+scale = Vector3(2.02151, 2.02151, 2.02151)
+rotation = Vector3(0, -2.90993, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush05" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush06" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-29.84425, 0.10412, -27.49474)
+scale = Vector3(2.08242, 2.08242, 2.08242)
+rotation = Vector3(0, -1.61409, 0)
+
+[node name="plant_bush" parent="Understory/Bush06" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush07" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-38.95421, 0.091, -36.92232)
+scale = Vector3(1.81991, 1.81991, 1.81991)
+rotation = Vector3(0, 2.86559, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush07" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush08" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-39.98713, 0.09925, -26.73661)
+scale = Vector3(1.98493, 1.98493, 1.98493)
+rotation = Vector3(0, -2.64411, 0)
+
+[node name="plant_bush" parent="Understory/Bush08" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush09" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-38.99388, 0.10456, -3.20059)
+scale = Vector3(2.09123, 2.09123, 2.09123)
+rotation = Vector3(0, -2.04562, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush09" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush10" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-40.40414, 0.10986, 4.97945)
+scale = Vector3(2.19717, 2.19717, 2.19717)
+rotation = Vector3(0, -1.07055, 0)
+
+[node name="plant_bush" parent="Understory/Bush10" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush11" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-30.09385, 0.104, 0.17992)
+scale = Vector3(2.08006, 2.08006, 2.08006)
+rotation = Vector3(0, -0.71558, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush11" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush12" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-37.47841, 0.09796, 3.44638)
+scale = Vector3(1.95916, 1.95916, 1.95916)
+rotation = Vector3(0, 2.99359, 0)
+
+[node name="plant_bush" parent="Understory/Bush12" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush13" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-36.58247, 0.10154, 20.47098)
+scale = Vector3(2.03073, 2.03073, 2.03073)
+rotation = Vector3(0, -2.74689, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush13" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush14" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-42.54242, 0.11962, 17.09257)
+scale = Vector3(2.39233, 2.39233, 2.39233)
+rotation = Vector3(0, 0.96038, 0)
+
+[node name="plant_bush" parent="Understory/Bush14" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush15" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-42.39069, 0.0861, -11.62433)
+scale = Vector3(1.72192, 1.72192, 1.72192)
+rotation = Vector3(0, 0.94405, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush15" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush16" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-27.37244, 0.11789, 31.90797)
+scale = Vector3(2.35772, 2.35772, 2.35772)
+rotation = Vector3(0, 0.53161, 0)
+
+[node name="plant_bush" parent="Understory/Bush16" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush17" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-32.80626, 0.08485, 29.93875)
+scale = Vector3(1.697, 1.697, 1.697)
+rotation = Vector3(0, -2.47665, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush17" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush18" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-34.96053, 0.10284, 38.04134)
+scale = Vector3(2.05685, 2.05685, 2.05685)
+rotation = Vector3(0, -1.80323, 0)
+
+[node name="plant_bush" parent="Understory/Bush18" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush19" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-36.72418, 0.12541, 29.53684)
+scale = Vector3(2.50817, 2.50817, 2.50817)
+rotation = Vector3(0, 0.23249, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush19" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush20" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-42.0015, 0.08462, 28.18441)
+scale = Vector3(1.69247, 1.69247, 1.69247)
+rotation = Vector3(0, -0.87685, 0)
+
+[node name="plant_bush" parent="Understory/Bush20" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush21" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-32.55247, 0.10367, 26.47343)
+scale = Vector3(2.07338, 2.07338, 2.07338)
+rotation = Vector3(0, 1.95432, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush21" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush22" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-37.99027, 0.09551, 24.67659)
+scale = Vector3(1.91014, 1.91014, 1.91014)
+rotation = Vector3(0, -0.66954, 0)
+
+[node name="plant_bush" parent="Understory/Bush22" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush23" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-20.18233, 0.10512, 30.22948)
+scale = Vector3(2.1024, 2.1024, 2.1024)
+rotation = Vector3(0, -1.45504, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush23" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush24" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-6.87279, 0.09704, 30.5074)
+scale = Vector3(1.94071, 1.94071, 1.94071)
+rotation = Vector3(0, 1.00705, 0)
+
+[node name="plant_bush" parent="Understory/Bush24" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush25" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-10.50168, 0.07957, 26.79044)
+scale = Vector3(1.59131, 1.59131, 1.59131)
+rotation = Vector3(0, 0.10585, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush25" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush26" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-5.53487, 0.10022, 38.37231)
+scale = Vector3(2.00436, 2.00436, 2.00436)
+rotation = Vector3(0, -0.85899, 0)
+
+[node name="plant_bush" parent="Understory/Bush26" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush27" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-6.93057, 0.09438, 19.83453)
+scale = Vector3(1.88762, 1.88762, 1.88762)
+rotation = Vector3(0, -2.12428, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush27" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush28" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-1.53282, 0.11641, 23.82018)
+scale = Vector3(2.32811, 2.32811, 2.32811)
+rotation = Vector3(0, 1.06338, 0)
+
+[node name="plant_bush" parent="Understory/Bush28" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush29" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-2.72657, 0.12318, -38.87894)
+scale = Vector3(2.46356, 2.46356, 2.46356)
+rotation = Vector3(0, -2.47555, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush29" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush30" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(1.00261, 0.10121, -35.25915)
+scale = Vector3(2.02421, 2.02421, 2.02421)
+rotation = Vector3(0, -1.37264, 0)
+
+[node name="plant_bush" parent="Understory/Bush30" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush31" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(-4.00071, 0.11637, -34.3063)
+scale = Vector3(2.32742, 2.32742, 2.32742)
+rotation = Vector3(0, 2.93708, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush31" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush32" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(-3.36444, 0.11241, -28.37658)
+scale = Vector3(2.24823, 2.24823, 2.24823)
+rotation = Vector3(0, -0.73293, 0)
+
+[node name="plant_bush" parent="Understory/Bush32" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush33" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(42.68221, 0.11105, 44.54117)
+scale = Vector3(2.22103, 2.22103, 2.22103)
+rotation = Vector3(0, -0.39518, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush33" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush34" parent="Understory" instance=ExtResource("plant_bush")]
+position = Vector3(43.02059, 0.08371, 27.31393)
+scale = Vector3(1.67425, 1.67425, 1.67425)
+rotation = Vector3(0, 1.74457, 0)
+
+[node name="plant_bush" parent="Understory/Bush34" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Bush35" parent="Understory" instance=ExtResource("plant_bushSmall")]
+position = Vector3(44.09487, 0.0813, 24.29359)
+scale = Vector3(1.6259, 1.6259, 1.6259)
+rotation = Vector3(0, -3.01765, 0)
+
+[node name="plant_bushSmall" parent="Understory/Bush35" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[editable path="Camps/PineCamp/Tent1/Model"]
+[editable path="Camps/PineCamp/Tent2/Model"]
+[editable path="Camps/PineCamp/ColdFire/Model"]
+[editable path="Camps/PineCamp/LogSeat/Model"]
+[editable path="Camps/LoggersBivouac/Tent1/Model"]
+[editable path="Camps/LoggersBivouac/ColdFire/Model"]
+[editable path="Camps/LoggersBivouac/LogSeat/Model"]
+[editable path="Camps/LoggersBivouac/TimberStack/Model"]
+[editable path="Camps/EastBankCamp/Tent1/Model"]
+[editable path="Camps/EastBankCamp/Tent2/Model"]
+[editable path="Camps/EastBankCamp/ColdFire/Model"]
+[editable path="Camps/EastBankCamp/LogSeat/Model"]
+[editable path="NewGroves/Northwest/Oak01/Model"]
+[editable path="NewGroves/Northwest/Oak02/Model"]
+[editable path="NewGroves/Northwest/TallPine03/Model"]
+[editable path="NewGroves/Northwest/TallPine04/Model"]
+[editable path="NewGroves/Northwest/TallPine05/Model"]
+[editable path="NewGroves/Northwest/Oak06/Model"]
+[editable path="NewGroves/Northwest/Oak07/Model"]
+[editable path="NewGroves/Northwest/TallPine08/Model"]
+[editable path="NewGroves/Northwest/Oak09/Model"]
+[editable path="NewGroves/Northwest/Oak10/Model"]
+[editable path="NewGroves/Northwest/Oak11/Model"]
+[editable path="NewGroves/Northwest/Pine12/Model"]
+[editable path="NewGroves/Northwest/TallPine13/Model"]
+[editable path="NewGroves/Northwest/Pine14/Model"]
+[editable path="NewGroves/Northwest/TallPine15/Model"]
+[editable path="NewGroves/Northwest/Oak16/Model"]
+[editable path="NewGroves/Northwest/Oak17/Model"]
+[editable path="NewGroves/Northwest/Oak18/Model"]
+[editable path="NewGroves/Northwest/Pine19/Model"]
+[editable path="NewGroves/Northwest/Pine20/Model"]
+[editable path="NewGroves/Northwest/TallPine21/Model"]
+[editable path="NewGroves/Northwest/Oak22/Model"]
+[editable path="NewGroves/WestSlope/TallPine01/Model"]
+[editable path="NewGroves/WestSlope/TallPine02/Model"]
+[editable path="NewGroves/WestSlope/Pine03/Model"]
+[editable path="NewGroves/WestSlope/Pine04/Model"]
+[editable path="NewGroves/WestSlope/TallPine05/Model"]
+[editable path="NewGroves/WestSlope/TallPine06/Model"]
+[editable path="NewGroves/WestSlope/TallPine07/Model"]
+[editable path="NewGroves/WestSlope/TallPine08/Model"]
+[editable path="NewGroves/WestSlope/Oak09/Model"]
+[editable path="NewGroves/WestSlope/Oak10/Model"]
+[editable path="NewGroves/WestSlope/Pine11/Model"]
+[editable path="NewGroves/WestSlope/Oak12/Model"]
+[editable path="NewGroves/WestSlope/Oak13/Model"]
+[editable path="NewGroves/WestSlope/Pine14/Model"]
+[editable path="NewGroves/WestSlope/Oak15/Model"]
+[editable path="NewGroves/WestSlope/Oak16/Model"]
+[editable path="NewGroves/WestSlope/TallPine17/Model"]
+[editable path="NewGroves/WestSlope/TallPine18/Model"]
+[editable path="NewGroves/WestSlope/Pine19/Model"]
+[editable path="NewGroves/WestSlope/Pine20/Model"]
+[editable path="NewGroves/WestSlope/Oak21/Model"]
+[editable path="NewGroves/WestSlope/Pine22/Model"]
+[editable path="NewGroves/WestSlope/TallPine23/Model"]
+[editable path="NewGroves/Southwest/TallPine01/Model"]
+[editable path="NewGroves/Southwest/Pine02/Model"]
+[editable path="NewGroves/Southwest/Oak03/Model"]
+[editable path="NewGroves/Southwest/Pine04/Model"]
+[editable path="NewGroves/Southwest/TallPine05/Model"]
+[editable path="NewGroves/Southwest/TallPine06/Model"]
+[editable path="NewGroves/Southwest/Oak07/Model"]
+[editable path="NewGroves/Southwest/Pine08/Model"]
+[editable path="NewGroves/Southwest/Pine09/Model"]
+[editable path="NewGroves/Southwest/TallPine10/Model"]
+[editable path="NewGroves/Southwest/Oak11/Model"]
+[editable path="NewGroves/Southwest/TallPine12/Model"]
+[editable path="NewGroves/Southwest/Pine13/Model"]
+[editable path="NewGroves/Southwest/Oak14/Model"]
+[editable path="NewGroves/Southwest/TallPine15/Model"]
+[editable path="NewGroves/Southwest/Pine16/Model"]
+[editable path="NewGroves/Southwest/Pine17/Model"]
+[editable path="NewGroves/Southwest/Oak18/Model"]
+[editable path="NewGroves/Southwest/Pine19/Model"]
+[editable path="NewGroves/Southwest/Pine20/Model"]
+[editable path="NewGroves/Southwest/Pine21/Model"]
+[editable path="NewGroves/Southwest/Pine22/Model"]
+[editable path="NewGroves/SouthPines/Oak01/Model"]
+[editable path="NewGroves/SouthPines/TallPine02/Model"]
+[editable path="NewGroves/SouthPines/TallPine03/Model"]
+[editable path="NewGroves/SouthPines/TallPine04/Model"]
+[editable path="NewGroves/SouthPines/Pine05/Model"]
+[editable path="NewGroves/SouthPines/Pine06/Model"]
+[editable path="NewGroves/SouthPines/TallPine07/Model"]
+[editable path="NewGroves/SouthPines/Pine08/Model"]
+[editable path="NewGroves/SouthPines/Oak09/Model"]
+[editable path="NewGroves/SouthPines/TallPine10/Model"]
+[editable path="NewGroves/SouthPines/TallPine11/Model"]
+[editable path="NewGroves/SouthPines/Oak12/Model"]
+[editable path="NewGroves/SouthPines/Oak13/Model"]
+[editable path="NewGroves/SouthPines/TallPine14/Model"]
+[editable path="NewGroves/SouthPines/Pine15/Model"]
+[editable path="NewGroves/SouthPines/Pine16/Model"]
+[editable path="NewGroves/SouthPines/Pine17/Model"]
+[editable path="NewGroves/NorthSlope/Oak01/Model"]
+[editable path="NewGroves/NorthSlope/Pine02/Model"]
+[editable path="NewGroves/NorthSlope/Oak03/Model"]
+[editable path="NewGroves/NorthSlope/Pine04/Model"]
+[editable path="NewGroves/NorthSlope/Pine05/Model"]
+[editable path="NewGroves/NorthSlope/TallPine06/Model"]
+[editable path="NewGroves/NorthSlope/TallPine07/Model"]
+[editable path="NewGroves/NorthSlope/TallPine08/Model"]
+[editable path="NewGroves/NorthSlope/Pine09/Model"]
+[editable path="NewGroves/NorthSlope/Oak10/Model"]
+[editable path="NewGroves/NorthSlope/Oak11/Model"]
+[editable path="NewGroves/NorthSlope/Oak12/Model"]
+[editable path="NewGroves/EastRidge/Oak01/Model"]
+[editable path="NewGroves/EastRidge/Pine02/Model"]
+[editable path="NewGroves/EastRidge/Oak03/Model"]
+[editable path="NewGroves/EastRidge/TallPine04/Model"]
+[editable path="NewGroves/EastRidge/Oak05/Model"]
+[editable path="NewGroves/EastRidge/Pine06/Model"]
+[editable path="NewGroves/EastRidge/Pine07/Model"]
+[editable path="Understory/Bush01"]
+[editable path="Understory/Bush02"]
+[editable path="Understory/Bush03"]
+[editable path="Understory/Bush04"]
+[editable path="Understory/Bush05"]
+[editable path="Understory/Bush06"]
+[editable path="Understory/Bush07"]
+[editable path="Understory/Bush08"]
+[editable path="Understory/Bush09"]
+[editable path="Understory/Bush10"]
+[editable path="Understory/Bush11"]
+[editable path="Understory/Bush12"]
+[editable path="Understory/Bush13"]
+[editable path="Understory/Bush14"]
+[editable path="Understory/Bush15"]
+[editable path="Understory/Bush16"]
+[editable path="Understory/Bush17"]
+[editable path="Understory/Bush18"]
+[editable path="Understory/Bush19"]
+[editable path="Understory/Bush20"]
+[editable path="Understory/Bush21"]
+[editable path="Understory/Bush22"]
+[editable path="Understory/Bush23"]
+[editable path="Understory/Bush24"]
+[editable path="Understory/Bush25"]
+[editable path="Understory/Bush26"]
+[editable path="Understory/Bush27"]
+[editable path="Understory/Bush28"]
+[editable path="Understory/Bush29"]
+[editable path="Understory/Bush30"]
+[editable path="Understory/Bush31"]
+[editable path="Understory/Bush32"]
+[editable path="Understory/Bush33"]
+[editable path="Understory/Bush34"]
+[editable path="Understory/Bush35"]

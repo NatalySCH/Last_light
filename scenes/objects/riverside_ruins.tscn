@@ -1,0 +1,451 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/wallHalf.glb" id="wallHalf"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/wallDoorway.glb" id="wallDoorway"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/rock_largeA.glb" id="rock_largeA"]
+[ext_resource type="PackedScene" path="res://assets/forest/GLTF format/plant_bushSmall.glb" id="plant_bushSmall"]
+[ext_resource type="PackedScene" path="res://assets/furniture/GLTF format/lampSquareFloor.glb" id="lampSquareFloor"]
+
+[sub_resource type="StandardMaterial3D" id="Pine"]
+albedo_color = Color(0.21, 0.37, 0.255, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Bush"]
+albedo_color = Color(0.32, 0.43, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.4, 0.44, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasRed"]
+albedo_color = Color(0.53, 0.23, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="CanvasGold"]
+albedo_color = Color(0.53, 0.44, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.33, 0.25, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Sawed"]
+albedo_color = Color(0.58, 0.43, 0.26, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.42, 0.43, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Earth"]
+albedo_color = Color(0.36, 0.3, 0.23, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Box_1550_929_190"]
+size = Vector3(1.55, 0.92851, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1600_1122_190"]
+size = Vector3(1.6, 1.12195, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1500_735_190"]
+size = Vector3(1.5, 0.73507, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1500_890_190"]
+size = Vector3(1.5, 0.88982, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1475_1096_190"]
+size = Vector3(1.475, 1.09616, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1450_1006_190"]
+size = Vector3(1.45, 1.00589, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_1350_774_190"]
+size = Vector3(1.35, 0.77376, 0.19)
+
+[sub_resource type="BoxShape3D" id="Box_845_2260_230"]
+size = Vector3(0.845, 2.26, 0.23)
+
+[sub_resource type="BoxShape3D" id="Box_1560_215_230"]
+size = Vector3(1.56, 0.215, 0.23)
+
+[sub_resource type="BoxShape3D" id="Box_1360_400_1440"]
+size = Vector3(1.36, 0.4, 1.44)
+
+[sub_resource type="BoxShape3D" id="Box_1122_400_1188"]
+size = Vector3(1.122, 0.4, 1.188)
+
+[sub_resource type="BoxShape3D" id="Box_1190_400_1260"]
+size = Vector3(1.19, 0.4, 1.26)
+
+[sub_resource type="BoxShape3D" id="Box_1632_400_1728"]
+size = Vector3(1.632, 0.4, 1.728)
+
+[sub_resource type="BoxShape3D" id="Box_1394_400_1476"]
+size = Vector3(1.394, 0.4, 1.476)
+
+[sub_resource type="StandardMaterial3D" id="WeatheredStone"]
+albedo_color = Color(0.53, 0.50, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="OldTrim"]
+albedo_color = Color(0.36, 0.31, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="FallenWallShape"]
+size = Vector3(1.24, 0.25, 1.14)
+
+[node name="RiversideRuins" type="Node3D"]
+
+[node name="RuinsName" type="Label3D" parent="."]
+position = Vector3(0, 2, 2)
+text = "Ruinas de la otra orilla"
+font_size = 40
+outline_size = 9
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.9, 0.67, 1)
+
+[node name="WallFragment1" type="StaticBody3D" parent="."]
+position = Vector3(-2.4, 0, -2.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment1"]
+position = Vector3(0.775, 0.46426, -0.095)
+shape = SubResource("Box_1550_929_190")
+
+[node name="Model" parent="WallFragment1" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(3.1, 0.72, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment1/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment2" type="StaticBody3D" parent="."]
+position = Vector3(-0.77, 0, -2.28)
+rotation = Vector3(0, 0.04, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment2"]
+position = Vector3(0.8, 0.56098, -0.095)
+shape = SubResource("Box_1600_1122_190")
+
+[node name="Model" parent="WallFragment2" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(3.2, 0.87, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment2/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment3" type="StaticBody3D" parent="."]
+position = Vector3(0.85, 0, -2.24)
+rotation = Vector3(0, -0.02, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment3"]
+position = Vector3(0.75, 0.36754, -0.095)
+shape = SubResource("Box_1500_735_190")
+
+[node name="Model" parent="WallFragment3" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(3, 0.57, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment3/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment4" type="StaticBody3D" parent="."]
+position = Vector3(-2.4, 0, 1.85)
+rotation = Vector3(0, 1.57, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment4"]
+position = Vector3(0.75, 0.44491, -0.095)
+shape = SubResource("Box_1500_890_190")
+
+[node name="Model" parent="WallFragment4" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(3, 0.69, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment4/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment5" type="StaticBody3D" parent="."]
+position = Vector3(-2.41, 0, 0.3)
+rotation = Vector3(0, 1.61, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment5"]
+position = Vector3(0.7375, 0.54808, -0.095)
+shape = SubResource("Box_1475_1096_190")
+
+[node name="Model" parent="WallFragment5" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(2.95, 0.85, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment5/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment6" type="StaticBody3D" parent="."]
+position = Vector3(2.4, 0, -2.1)
+rotation = Vector3(0, -1.57, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment6"]
+position = Vector3(0.725, 0.50294, -0.095)
+shape = SubResource("Box_1450_1006_190")
+
+[node name="Model" parent="WallFragment6" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(2.9, 0.78, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment6/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WallFragment7" type="StaticBody3D" parent="."]
+position = Vector3(2.31, 0, -0.51)
+rotation = Vector3(0, -1.59, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="WallFragment7"]
+position = Vector3(0.675, 0.38688, -0.095)
+shape = SubResource("Box_1350_774_190")
+
+[node name="Model" parent="WallFragment7" instance=ExtResource("wallHalf")]
+position = Vector3(0, 0, 0)
+scale = Vector3(2.7, 0.6, 3.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallHalf(Clone)" parent="WallFragment7/Model" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="BrokenEntrance" type="StaticBody3D" parent="."]
+position = Vector3(-1.65, 0, 1.95)
+rotation = Vector3(0, 0.065, -0.03)
+
+[node name="Arch" parent="BrokenEntrance" instance=ExtResource("wallDoorway")]
+position = Vector3(0, 0, 0)
+scale = Vector3(3.25, 1.76, 3.25)
+rotation = Vector3(0, 0, 0)
+
+[node name="wallDoorway(Clone)" parent="BrokenEntrance/Arch" index="0"]
+surface_material_override/0 = SubResource("WeatheredStone")
+surface_material_override/1 = SubResource("OldTrim")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="WestJamb" type="CollisionShape3D" parent="BrokenEntrance"]
+position = Vector3(0.4225, 1.13, -0.075)
+shape = SubResource("Box_845_2260_230")
+
+[node name="EastJamb" type="CollisionShape3D" parent="BrokenEntrance"]
+position = Vector3(2.8275, 1.13, -0.075)
+shape = SubResource("Box_845_2260_230")
+
+[node name="Lintel" type="CollisionShape3D" parent="BrokenEntrance"]
+position = Vector3(1.625, 2.165, -0.075)
+shape = SubResource("Box_1560_215_230")
+
+[node name="Rubble1" type="StaticBody3D" parent="."]
+position = Vector3(-1.9, 0, 2.6)
+rotation = Vector3(0, 0.07903, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Rubble1"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("Box_1360_400_1440")
+
+[node name="Model" parent="Rubble1" instance=ExtResource("rock_largeA")]
+position = Vector3(0, 0.1, 0)
+scale = Vector3(2, 2, 2)
+rotation = Vector3(0, 0, 0)
+
+[node name="rock_largeA" parent="Rubble1/Model" index="0"]
+surface_material_override/0 = SubResource("Earth")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Rubble2" type="StaticBody3D" parent="."]
+position = Vector3(1.9, 0, 1.5)
+rotation = Vector3(0, 2.34411, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Rubble2"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("Box_1122_400_1188")
+
+[node name="Model" parent="Rubble2" instance=ExtResource("rock_largeA")]
+position = Vector3(0, 0.0825, 0)
+scale = Vector3(1.65, 1.65, 1.65)
+rotation = Vector3(0, 0, 0)
+
+[node name="rock_largeA" parent="Rubble2/Model" index="0"]
+surface_material_override/0 = SubResource("Earth")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Rubble3" type="StaticBody3D" parent="."]
+position = Vector3(-1.65, 0, -1.23)
+rotation = Vector3(0, 0.81782, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Rubble3"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("Box_1190_400_1260")
+
+[node name="Model" parent="Rubble3" instance=ExtResource("rock_largeA")]
+position = Vector3(0, 0.0875, 0)
+scale = Vector3(1.75, 1.75, 1.75)
+rotation = Vector3(0, 0, 0)
+
+[node name="rock_largeA" parent="Rubble3/Model" index="0"]
+surface_material_override/0 = SubResource("Earth")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Rubble4" type="StaticBody3D" parent="."]
+position = Vector3(2.1, 0, -0.8)
+rotation = Vector3(0, 0.28678, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Rubble4"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("Box_1632_400_1728")
+
+[node name="Model" parent="Rubble4" instance=ExtResource("rock_largeA")]
+position = Vector3(0, 0.12, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="rock_largeA" parent="Rubble4/Model" index="0"]
+surface_material_override/0 = SubResource("Earth")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Rubble5" type="StaticBody3D" parent="."]
+position = Vector3(1.55, 0, -2.62)
+rotation = Vector3(0, 1.99105, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Rubble5"]
+position = Vector3(0, 0.1, 0)
+shape = SubResource("Box_1394_400_1476")
+
+[node name="Model" parent="Rubble5" instance=ExtResource("rock_largeA")]
+position = Vector3(0, 0.1025, 0)
+scale = Vector3(2.05, 2.05, 2.05)
+rotation = Vector3(0, 0, 0)
+
+[node name="rock_largeA" parent="Rubble5/Model" index="0"]
+surface_material_override/0 = SubResource("Earth")
+surface_material_override/1 = SubResource("Bush")
+
+[node name="Overgrowth1" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-2.8, 0.125, -2.2)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 3.93828, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth1" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth2" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-1.7, 0.125, -2.6)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 0.18132, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth2" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth3" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(0.4, 0.125, -2.65)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 1.95304, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth3" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth4" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(2.7, 0.125, -1.9)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 5.98995, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth4" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth5" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(2.75, 0.125, 0.9)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 0.11068, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth5" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth6" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(1.35, 0.125, 2.2)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 4.65052, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth6" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="Overgrowth7" parent="." instance=ExtResource("plant_bushSmall")]
+position = Vector3(-2.8, 0.125, 0.9)
+scale = Vector3(2.7, 2.5, 2.7)
+rotation = Vector3(0, 0.76496, 0)
+
+[node name="plant_bushSmall" parent="Overgrowth7" index="0"]
+surface_material_override/0 = SubResource("Bush")
+
+[node name="FallenEntranceSlab" type="StaticBody3D" parent="."]
+position = Vector3(-2.22, 0, 2.95)
+rotation = Vector3(0, -0.26, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallenEntranceSlab"]
+position = Vector3(0, 0.135, 0)
+shape = SubResource("FallenWallShape")
+
+[node name="Slab" parent="FallenEntranceSlab" instance=ExtResource("wallHalf")]
+position = Vector3(-0.62, 0.05, 0.57)
+rotation = Vector3(-1.40, 0, 0)
+scale = Vector3(2.48, 0.9, 3.3)
+
+[node name="wallHalf(Clone)" parent="FallenEntranceSlab/Slab" index="0"]
+surface_material_override/0 = SubResource("OldTrim")
+surface_material_override/1 = SubResource("WeatheredStone")
+surface_material_override/2 = SubResource("OldTrim")
+
+[node name="SalvageLamp" parent="." instance=ExtResource("lampSquareFloor")]
+position = Vector3(1.58, 0, -1.65)
+scale = Vector3(1.55, 1.55, 1.55)
+rotation = Vector3(0, 0, 0)
+
+[node name="SalvageLight" type="OmniLight3D" parent="."]
+position = Vector3(1.65, 1.29, -1.73)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 1.35
+omni_range = 8.4
+
+[editable path="Rubble1/Model"]
+[editable path="Rubble2/Model"]
+[editable path="Rubble3/Model"]
+[editable path="Rubble4/Model"]
+[editable path="Rubble5/Model"]
+[editable path="Overgrowth1"]
+[editable path="Overgrowth2"]
+[editable path="Overgrowth3"]
+[editable path="Overgrowth4"]
+[editable path="Overgrowth5"]
+[editable path="Overgrowth6"]
+[editable path="Overgrowth7"]
+[editable path="WallFragment1/Model"]
+[editable path="WallFragment2/Model"]
+[editable path="WallFragment3/Model"]
+[editable path="WallFragment4/Model"]
+[editable path="WallFragment5/Model"]
+[editable path="WallFragment6/Model"]
+[editable path="WallFragment7/Model"]
+[editable path="BrokenEntrance/Arch"]
+[editable path="FallenEntranceSlab/Slab"]

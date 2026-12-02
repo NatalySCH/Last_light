@@ -3,71 +3,56 @@ extends Node3D
 @export var zombie_scene: PackedScene
 @export var day_night: DirectionalLight3D
 
-@export var spawn_interval = 8.0
-@export var initial_max_zombies = 4
-@export var extra_zombies_per_night = 2
+const INTERVALS := [24.0, 16.0, 11.0, 8.0]
+const NIGHT_BUDGETS := [6, 10, 15, 21]
+const ACTIVE_LIMITS := [3, 5, 7, 9]
 
-@onready var spawn_points = [
-    $SpawnPoint1,
-    $SpawnPoint2,
-    $SpawnPoint3,
-    $SpawnPoint4
-]
+@onready var spawn_points := [$SpawnPoint1, $SpawnPoint2, $SpawnPoint3, $SpawnPoint4]
 
-var spawn_timer = 0.0
-var last_night = 0
-var spawned_this_night = 0
+var spawn_timer := 0.0
+var last_night := 0
+var spawned_this_night := 0
+var _next_point := 0
 
 
-func _ready():
-    randomize()
+func _ready() -> void:
+    _next_point = randi_range(0, spawn_points.size() - 1)
+    if day_night:
+        day_night.phase_changed.connect(_on_phase_changed)
 
 
-func _process(delta):
-    if day_night == null or zombie_scene == null:
+func _process(delta: float) -> void:
+    if day_night == null or zombie_scene == null or day_night.is_day:
         return
-
-    # No generar zombis durante el dia
-    if day_night.is_day:
-        spawn_timer = 0.0
-        return
-
-    # Detectar el comienzo de una nueva noche
-    if last_night != day_night.current_night:
-        last_night = day_night.current_night
+    var night: int = day_night.global_night()
+    var index := clampi(night - 1, 0, NIGHT_BUDGETS.size() - 1)
+    if last_night != night:
+        last_night = night
         spawned_this_night = 0
-
-    # Aumentar la cantidad de enemigos cada noche
-    var max_spawns = 4 + (day_night.current_night - 1) * 3
-
-    if spawned_this_night >= max_spawns:
-        return
-
-    # Limitar zombis simultaneos
-    var active_zombies = get_tree().get_nodes_in_group("zombies")
-
-    var current_max_zombies = initial_max_zombies + (
-    (day_night.current_night - 1) * extra_zombies_per_night)
-
-    if active_zombies.size() >= current_max_zombies:
-        return
-
-    spawn_timer += delta
-
-    if spawn_timer >= spawn_interval:
         spawn_timer = 0.0
-        spawn_zombie()
+    if spawned_this_night >= NIGHT_BUDGETS[index]:
+        return
+    spawn_timer = minf(spawn_timer + delta, INTERVALS[index])
+    if spawn_timer < INTERVALS[index]:
+        return
+    if get_tree().get_node_count_in_group("zombies") >= ACTIVE_LIMITS[index]:
+        return
+    spawn_timer = 0.0
+    spawn_zombie()
 
 
-func spawn_zombie():
-    var point = spawn_points[randi() % spawn_points.size()]
-
-    var zombie = zombie_scene.instantiate()
-
+func spawn_zombie() -> void:
+    var point: Marker3D = spawn_points[_next_point]
+    _next_point = (_next_point + 1) % spawn_points.size()
+    var zombie := zombie_scene.instantiate() as Node3D
     add_child(zombie)
-
     zombie.global_position = point.global_position
-
     spawned_this_night += 1
 
-    print("Zombie generado. Noche: ", last_night)
+
+func _on_phase_changed(day: bool) -> void:
+    if not day:
+        return
+    for child in get_children():
+        if child.is_in_group("zombies"):
+            child.queue_free()
