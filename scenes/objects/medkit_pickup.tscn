@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bc2urhcwi0q3"]
+
+[ext_resource type="Script" uid="uid://cfmr2yr07u2rs" path="res://scripts/interactables/medkit_pickup.gd" id="1_4uuoq"]
+[ext_resource type="PackedScene" path="res://assets/blasters/GLB format/crate-small.glb" id="2_case"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxs3h"]
+size = Vector3(0.7, 0.45, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="CaseRubber"]
+albedo_color = Color(0.31, 0.041, 0.062, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="CaseLid"]
+albedo_color = Color(0.71, 0.113, 0.153, 1)
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.71, 0.113, 0.153, 1)
+emission_energy_multiplier = 0.11
+
+[sub_resource type="StandardMaterial3D" id="MedicalMark"]
+albedo_color = Color(0.95, 0.931, 0.826, 1)
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.95, 0.931, 0.826, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="StandardMaterial3D" id="ClaspMetal"]
+albedo_color = Color(0.15, 0.17, 0.18, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="LidCrossWideMesh"]
+material = SubResource("MedicalMark")
+size = Vector3(0.22, 0.008, 0.066)
+
+[sub_resource type="BoxMesh" id="LidCrossLongMesh"]
+material = SubResource("MedicalMark")
+size = Vector3(0.066, 0.009, 0.22)
+
+[sub_resource type="BoxMesh" id="FrontCrossWideMesh"]
+material = SubResource("MedicalMark")
+size = Vector3(0.101, 0.031, 0.008)
+
+[sub_resource type="BoxMesh" id="FrontCrossTallMesh"]
+material = SubResource("MedicalMark")
+size = Vector3(0.031, 0.097, 0.01)
+
+[sub_resource type="BoxMesh" id="ClaspMesh"]
+material = SubResource("ClaspMetal")
+size = Vector3(0.065, 0.075, 0.026)
+
+[node name="MedkitPickup" type="StaticBody3D" unique_id=1466511159]
+collision_layer = 2
+script = ExtResource("1_4uuoq")
+
+[node name="Visual" type="Node3D" parent="." unique_id=978895593]
+
+[node name="Case" parent="Visual" instance=ExtResource("2_case")]
+position = Vector3(0, 0.017, 0)
+scale = Vector3(1.12, 0.85, 0.55)
+
+[node name="crate-small" parent="Visual/Case" index="0"]
+surface_material_override/0 = SubResource("CaseRubber")
+
+[node name="lid" parent="Visual/Case/crate-small" index="0"]
+surface_material_override/0 = SubResource("CaseLid")
+
+[node name="LidCrossWide" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.276, 0)
+mesh = SubResource("LidCrossWideMesh")
+
+[node name="LidCrossLong" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.277, 0)
+mesh = SubResource("LidCrossLongMesh")
+
+[node name="FrontCrossWide" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.176, 0.224)
+mesh = SubResource("FrontCrossWideMesh")
+
+[node name="FrontCrossTall" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.176, 0.225)
+mesh = SubResource("FrontCrossTallMesh")
+
+[node name="ClaspLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.224, 0.18, 0.228)
+mesh = SubResource("ClaspMesh")
+
+[node name="ClaspRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.224, 0.18, 0.228)
+mesh = SubResource("ClaspMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519196661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_sxs3h")
+
+[editable path="Visual/Case"]

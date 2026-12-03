@@ -26,6 +26,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/forest_day.wav" id="DayAudio"]
 [ext_resource type="AudioStream" path="res://assets/audio/forest_night.wav" id="NightAudio"]
 [ext_resource type="AudioStream" path="res://assets/audio/river.wav" id="RiverAudio"]
+[ext_resource type="PackedScene" path="res://scenes/objects/medkit_pickup.tscn" id="MedicalPickup"]
+[ext_resource type="PackedScene" path="res://scenes/objects/circuit_board_pickup.tscn" id="CircuitPickup"]
+[ext_resource type="PackedScene" path="res://scenes/objects/battery_pickup.tscn" id="BatteryPickup"]
+[ext_resource type="PackedScene" path="res://scenes/objects/antenna_pickup.tscn" id="AntennaPickup"]
 
 [sub_resource type="NavigationMesh" id="ForestNavMesh"]
 geometry_parsed_geometry_type = 1
@@ -5212,6 +5216,40 @@ unit_size = 4.0
 max_distance = 19.0
 
 [node name="ForestTrailNetwork" parent="." instance=ExtResource("TrailNetwork")]
+
+[node name="ForestPickups" type="Node3D" parent="."]
+
+[node name="Supplies" type="Node3D" parent="ForestPickups"]
+
+[node name="TrailheadMedkit" parent="ForestPickups/Supplies" instance=ExtResource("MedicalPickup")]
+position = Vector3(-2.18, 0, -1.65)
+rotation = Vector3(0, 0.25, 0)
+
+[node name="AbandonedCampMedkit" parent="ForestPickups/Supplies" instance=ExtResource("MedicalPickup")]
+position = Vector3(-4.87, 0, -10.04)
+rotation = Vector3(0, -0.38, 0)
+
+[node name="PineCampMedkit" parent="ForestPickups/Supplies" instance=ExtResource("MedicalPickup")]
+position = Vector3(-30.53219, 0.007, -12.09208)
+rotation = Vector3(0, 0.38, 0)
+
+[node name="RiversideCampMedkit" parent="ForestPickups/Supplies" instance=ExtResource("MedicalPickup")]
+position = Vector3(40.24107, 0.007, 37.4282)
+rotation = Vector3(0, -0.24, 0)
+
+[node name="MissionParts" type="Node3D" parent="ForestPickups"]
+
+[node name="ShelterCircuitBoard" parent="ForestPickups/MissionParts" instance=ExtResource("CircuitPickup")]
+position = Vector3(13.81, 0.835, -10.714)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="LoggersBivouacBattery" parent="ForestPickups/MissionParts" instance=ExtResource("BatteryPickup")]
+position = Vector3(-29.89911, 0.007, 25.66693)
+rotation = Vector3(0, 0.38, 0)
+
+[node name="RuinsAntenna" parent="ForestPickups/MissionParts" instance=ExtResource("AntennaPickup")]
+position = Vector3(42.68, 0.006, -6.5)
+rotation = Vector3(0, 0.44, 0)
 
 [editable path="River/Bend/RiverModel"]
 [editable path="River/SouthReach01/RiverModel"]
